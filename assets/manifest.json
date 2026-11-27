@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-11-27T22:55:19Z",
+  "total_files": 1,
+  "total_size_bytes": 12890,
+  "categories": {
+    "data": {
+      "count": 1,
+      "total_bytes": 12890
+    }
+  },
+  "files": [
+    {
+      "path": "data/bosses/jevil.json",
+      "url": "https://raw.githubusercontent.com/lauraayuchyntia-blip/deltarune-battle-sim/main/assets/data/bosses/jevil.json",
+      "sha256": "f53ffb77f15c58324864c85944af6e08b3ff86ada05ec4502ec7951cc6e57650",
+      "size_bytes": 12890,
+      "category": "data",
+      "ext": ".json"
+    }
+  ]
+}
