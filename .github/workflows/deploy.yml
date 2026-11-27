@@ -1,0 +1,323 @@
+name: CI/CD — Build & Deploy
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**.md"
+      - "assets/manifest.json"
+      - "assets/version.json"
+  workflow_dispatch:
+    inputs:
+      force_rebuild:
+        description: "Force rebuild semua job (true/false)"
+        required: false
+        default: "false"
+
+# Hanya satu run per branch pada satu waktu
+concurrency:
+  group: ${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+# ─────────────────────────────────────────────────────────────
+# Job 1 — Generate Manifest
+# ─────────────────────────────────────────────────────────────
+jobs:
+  generate-manifest:
+    name: "1️⃣ Generate Manifest"
+    runs-on: ubuntu-latest
+
+    outputs:
+      manifest_hash: ${{ steps.gen.outputs.manifest_hash }}
+      has_assets: ${{ steps.gen.outputs.has_assets }}
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Generate manifest.json + version.json
+        id: gen
+        run: |
+          python3 tools/generate_manifest.py --ci
+          # Ambil manifest_hash dari version.json
+          MANIFEST_HASH=$(python3 -c "import json; d=json.load(open('assets/version.json')); print(d.get('manifest_hash',''))")
+          echo "manifest_hash=$MANIFEST_HASH" >> "$GITHUB_OUTPUT"
+
+          # Cek apakah ada aset selain manifest/version
+          FILE_COUNT=$(python3 -c "import json; d=json.load(open('assets/manifest.json')); print(d.get('total_files',0))")
+          echo "has_assets=$( [ $FILE_COUNT -gt 0 ] && echo true || echo false )" >> "$GITHUB_OUTPUT"
+          echo "[INFO] Total aset: $FILE_COUNT file"
+
+      - name: Commit manifest & version [skip ci]
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add assets/manifest.json assets/version.json
+          if git diff --cached --quiet; then
+            echo "[INFO] Tidak ada perubahan pada manifest, skip commit."
+          else
+            git commit -m "chore: update manifest + version [skip ci]
+
+            Generated at: $(date -u +%Y-%m-%dT%H:%M:%SZ)
+            Manifest hash: ${{ steps.gen.outputs.manifest_hash }}"
+            git push
+          fi
+
+      - name: Upload manifest sebagai artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: manifest-${{ steps.gen.outputs.manifest_hash }}
+          path: |
+            assets/manifest.json
+            assets/version.json
+          retention-days: 7
+
+  # ─────────────────────────────────────────────────────────────
+  # Job 2 — Build APK (Android)
+  # ─────────────────────────────────────────────────────────────
+  build-apk:
+    name: "2️⃣ Build APK (Android)"
+    runs-on: ubuntu-latest
+    needs: generate-manifest
+
+    outputs:
+      apk_path: ${{ steps.find_apk.outputs.apk_path }}
+      apk_name: ${{ steps.find_apk.outputs.apk_name }}
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          ref: main  # pastikan pakai versi terbaru setelah job 1 commit
+
+      - name: Install Android NDK r25c
+        run: |
+          NDK_VERSION="r25c"
+          NDK_ZIP="android-ndk-${NDK_VERSION}-linux.zip"
+          NDK_URL="https://dl.google.com/android/repository/${NDK_ZIP}"
+          echo "[INFO] Download NDK $NDK_VERSION..."
+          curl -fL "$NDK_URL" -o "$NDK_ZIP"
+          unzip -q "$NDK_ZIP" -d "$HOME"
+          rm "$NDK_ZIP"
+          NDK_HOME="$HOME/android-ndk-${NDK_VERSION}"
+          echo "ANDROID_NDK_HOME=$NDK_HOME" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_ROOT=$NDK_HOME" >> "$GITHUB_ENV"
+          echo "$NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin" >> "$GITHUB_PATH"
+          echo "[INFO] NDK installed: $NDK_HOME"
+
+      - name: Install Rust + Android targets
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: >-
+            aarch64-linux-android,
+            armv7-linux-androideabi,
+            i686-linux-android,
+            x86_64-linux-android
+
+      - name: Cache Rust/Cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            client-android/target
+          key: cargo-android-${{ hashFiles('client-android/Cargo.lock') }}
+          restore-keys: |
+            cargo-android-
+
+      - name: Install cargo-apk
+        run: cargo install cargo-apk --locked
+
+      - name: Build APK (release, aarch64)
+        working-directory: client-android
+        run: |
+          export ANDROID_NDK_HOME="${ANDROID_NDK_HOME}"
+          cargo apk build --release --target aarch64-linux-android
+        env:
+          RUST_BACKTRACE: 1
+
+      - name: Cari file APK hasil build
+        id: find_apk
+        working-directory: client-android
+        run: |
+          APK_PATH=$(find target -name "*.apk" | head -1)
+          if [ -z "$APK_PATH" ]; then
+            echo "[ERROR] APK tidak ditemukan!" && exit 1
+          fi
+          APK_NAME=$(basename "$APK_PATH")
+          echo "apk_path=client-android/$APK_PATH" >> "$GITHUB_OUTPUT"
+          echo "apk_name=$APK_NAME"                >> "$GITHUB_OUTPUT"
+          APK_SIZE=$(du -sh "$APK_PATH" | cut -f1)
+          echo "[INFO] APK: $APK_PATH ($APK_SIZE)"
+
+      - name: Upload APK sebagai workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: deltarune-battle-sim-apk
+          path: ${{ steps.find_apk.outputs.apk_path }}
+          retention-days: 30
+
+  # ─────────────────────────────────────────────────────────────
+  # Job 3 — GitHub Release + Inject APK URL ke version.json
+  # ─────────────────────────────────────────────────────────────
+  release:
+    name: "3️⃣ GitHub Release"
+    runs-on: ubuntu-latest
+    needs: build-apk
+
+    outputs:
+      release_url: ${{ steps.create_release.outputs.html_url }}
+      apk_download_url: ${{ steps.upload_apk.outputs.browser_download_url }}
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          ref: main
+          fetch-depth: 0
+
+      - name: Download APK dari artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: deltarune-battle-sim-apk
+          path: dist/
+
+      - name: Set release tag + nama
+        id: tag
+        run: |
+          TAG="v$(date -u +%Y%m%d%H%M%S)"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "release_name=Deltarune Battle Sim $TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Buat GitHub Release
+        id: create_release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.tag.outputs.tag }}
+          name: ${{ steps.tag.outputs.release_name }}
+          draft: false
+          prerelease: false
+          generate_release_notes: false
+          body: |
+            ## Deltarune Battle Simulator
+
+            **Build:** `${{ github.sha }}`
+            **Date:** `${{ steps.tag.outputs.tag }}`
+
+            ### Download
+            - **Android APK** — lihat Assets di bawah
+
+            ### Cara Install APK di Android
+            1. Download file `.apk` di bawah
+            2. Aktifkan "Install dari sumber tidak dikenal" di Settings
+            3. Buka file APK dan install
+
+            > Aset game diunduh otomatis saat pertama kali buka app (butuh internet)
+          files: |
+            dist/*.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - id: upload_apk
+        name: Ambil URL download APK dari release
+        run: |
+          APK_FILE=$(ls dist/*.apk | head -1)
+          APK_NAME=$(basename "$APK_FILE")
+          TAG="${{ steps.tag.outputs.tag }}"
+          REPO="${{ github.repository }}"
+          URL="https://github.com/${REPO}/releases/download/${TAG}/${APK_NAME}"
+          echo "browser_download_url=$URL" >> "$GITHUB_OUTPUT"
+          echo "[INFO] APK URL: $URL"
+
+      - name: Inject APK URL + versi ke version.json
+        run: |
+          python3 -c "
+          import json, sys
+          path = 'assets/version.json'
+          with open(path) as f:
+              v = json.load(f)
+          v['apk_url']     = '${{ steps.upload_apk.outputs.browser_download_url }}'
+          v['apk_version'] = '${{ steps.tag.outputs.tag }}'
+          with open(path, 'w') as f:
+              json.dump(v, f, indent=2, ensure_ascii=False)
+              f.write('\n')
+          print('[OK] version.json updated')
+          "
+
+      - name: Commit version.json dengan APK URL [skip ci]
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add assets/version.json
+          if git diff --cached --quiet; then
+            echo "[INFO] version.json tidak berubah, skip."
+          else
+            git commit -m "chore: inject APK URL to version.json [skip ci]
+
+            Release: ${{ steps.tag.outputs.tag }}
+            APK: ${{ steps.upload_apk.outputs.browser_download_url }}"
+            git push
+          fi
+
+  # ─────────────────────────────────────────────────────────────
+  # Job 4 — Deploy Web ke GitHub Pages
+  # ─────────────────────────────────────────────────────────────
+  deploy-web:
+    name: "4️⃣ Deploy Web (GitHub Pages)"
+    runs-on: ubuntu-latest
+    needs: generate-manifest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Siapkan folder deploy
+        run: |
+          mkdir -p _site
+          # Salin client-web sebagai root
+          cp -r client-web/public/* _site/ 2>/dev/null || true
+          cp -r client-web/src     _site/
+          cp    client-web/index.html _site/ 2>/dev/null || true
+          # Sertakan assets/manifest.json + version.json agar bisa diakses via Pages
+          mkdir -p _site/assets
+          cp assets/manifest.json _site/assets/manifest.json 2>/dev/null || true
+          cp assets/version.json  _site/assets/version.json  2>/dev/null || true
+          # Debug
+          echo "[INFO] Isi _site/:"
+          ls -la _site/
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload ke GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy ke GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Print URL deploy
+        run: |
+          echo "[DONE] Web deployed: ${{ steps.deployment.outputs.page_url }}"

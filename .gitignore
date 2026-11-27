@@ -1,0 +1,17 @@
+# Build artifacts
+client-android/target/
+client-web/node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Assets yang belum diupload (file besar)
+assets/audio/
+assets/sprites/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
