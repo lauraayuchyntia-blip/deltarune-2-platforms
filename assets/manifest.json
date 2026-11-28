@@ -1,20 +1,100 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-11-28T04:13:48Z",
-  "total_files": 1,
-  "total_size_bytes": 12890,
+  "generated_at": "2026-11-28T04:30:50Z",
+  "total_files": 11,
+  "total_size_bytes": 119655,
   "categories": {
     "data": {
-      "count": 1,
-      "total_bytes": 12890
+      "count": 11,
+      "total_bytes": 119655
     }
   },
   "files": [
+    {
+      "path": "data/bosses/berdly.json",
+      "url": "https://raw.githubusercontent.com/lauraayuchyntia-blip/deltarune-battle-sim/main/assets/data/bosses/berdly.json",
+      "sha256": "7d1077ec336aa5cbae977d6df94bacd638a3c9b8e3e4e5e0a846e626d255e13d",
+      "size_bytes": 13472,
+      "category": "data",
+      "ext": ".json"
+    },
+    {
+      "path": "data/bosses/chaos_king.json",
+      "url": "https://raw.githubusercontent.com/lauraayuchyntia-blip/deltarune-battle-sim/main/assets/data/bosses/chaos_king.json",
+      "sha256": "67df2b5a4f29550887f49c3c61f868ec2a5993d780902b2ae33ba32920d0213e",
+      "size_bytes": 13935,
+      "category": "data",
+      "ext": ".json"
+    },
     {
       "path": "data/bosses/jevil.json",
       "url": "https://raw.githubusercontent.com/lauraayuchyntia-blip/deltarune-battle-sim/main/assets/data/bosses/jevil.json",
       "sha256": "f53ffb77f15c58324864c85944af6e08b3ff86ada05ec4502ec7951cc6e57650",
       "size_bytes": 12890,
+      "category": "data",
+      "ext": ".json"
+    },
+    {
+      "path": "data/bosses/lancer_susie.json",
+      "url": "https://raw.githubusercontent.com/lauraayuchyntia-blip/deltarune-battle-sim/main/assets/data/bosses/lancer_susie.json",
+      "sha256": "ca4d28327503fe6621cd5b65390b2839a67e536aebf89121403fd65aaafa47d0",
+      "size_bytes": 12644,
+      "category": "data",
+      "ext": ".json"
+    },
+    {
+      "path": "data/bosses/queen.json",
+      "url": "https://raw.githubusercontent.com/lauraayuchyntia-blip/deltarune-battle-sim/main/assets/data/bosses/queen.json",
+      "sha256": "38cb9cd7d1682ab366be5a0039281e803bc65f12034a8213a691137654f066dc",
+      "size_bytes": 16326,
+      "category": "data",
+      "ext": ".json"
+    },
+    {
+      "path": "data/bosses/rudinn_hathy.json",
+      "url": "https://raw.githubusercontent.com/lauraayuchyntia-blip/deltarune-battle-sim/main/assets/data/bosses/rudinn_hathy.json",
+      "sha256": "0211091935e1ef9fa3f605328a49f1a32f1a1b1cd93e6523479f726da23932f0",
+      "size_bytes": 9630,
+      "category": "data",
+      "ext": ".json"
+    },
+    {
+      "path": "data/bosses/spamton_neo.json",
+      "url": "https://raw.githubusercontent.com/lauraayuchyntia-blip/deltarune-battle-sim/main/assets/data/bosses/spamton_neo.json",
+      "sha256": "df584d2cc97523dd4336e5a4fb7fc894d39f8d8826d9fa2e625439125dbf2702",
+      "size_bytes": 18990,
+      "category": "data",
+      "ext": ".json"
+    },
+    {
+      "path": "data/chapters/chapter1.json",
+      "url": "https://raw.githubusercontent.com/lauraayuchyntia-blip/deltarune-battle-sim/main/assets/data/chapters/chapter1.json",
+      "sha256": "4105cdc5897cbe64cc6517b1c8e39796b1ac0957de49b798f075b13757699ca1",
+      "size_bytes": 3370,
+      "category": "data",
+      "ext": ".json"
+    },
+    {
+      "path": "data/chapters/chapter2.json",
+      "url": "https://raw.githubusercontent.com/lauraayuchyntia-blip/deltarune-battle-sim/main/assets/data/chapters/chapter2.json",
+      "sha256": "3b30f4a113a4d01aa19ea67f378ad0e7ea0b1d9eb7f68393cc4f4457971a03ac",
+      "size_bytes": 3992,
+      "category": "data",
+      "ext": ".json"
+    },
+    {
+      "path": "data/items.json",
+      "url": "https://raw.githubusercontent.com/lauraayuchyntia-blip/deltarune-battle-sim/main/assets/data/items.json",
+      "sha256": "a4e5ff3e908333e1835d27d2f217858136f2b574f3311e9a93f652b051457861",
+      "size_bytes": 3165,
+      "category": "data",
+      "ext": ".json"
+    },
+    {
+      "path": "data/party.json",
+      "url": "https://raw.githubusercontent.com/lauraayuchyntia-blip/deltarune-battle-sim/main/assets/data/party.json",
+      "sha256": "2881bc40c47c1f584b7aa717f711afb0b76eb24aef6fbdd128ec3622b4ed86dd",
+      "size_bytes": 11241,
       "category": "data",
       "ext": ".json"
     }
