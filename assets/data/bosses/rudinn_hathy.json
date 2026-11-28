@@ -1,0 +1,324 @@
+{
+  "schema_version": "1.0.0",
+  "meta": {
+    "id": "rudinn_hathy",
+    "name": "Rudinn & Hathy",
+    "title": "THE DIAMOND PATROL",
+    "chapter": 1,
+    "location": "Forest of Beginnings",
+    "difficulty": "tutorial",
+    "is_spare_able": true,
+    "spare_condition": "Gunakan ACT: Flirt pada Rudinn atau Diplomacy pada Hathy. Setelah dipacify, keduanya bisa diSpare.",
+    "multi_enemy": true,
+    "multi_enemy_config": {
+      "can_target_individually": true,
+      "share_turn": false,
+      "defeat_condition": "defeat_all"
+    },
+    "description": "Rudinn — diamond-headed guard dengan muka rata. Hathy — topi jamur berjalan yang sangat sensitif. Duo karakter tutorial yang mengajarkan mekanik battle dasar.",
+    "tags": ["chapter1", "tutorial", "multi_enemy", "rudinn", "hathy", "diamond"]
+  },
+  "stats": {
+    "rudinn": {
+      "max_hp": 180,
+      "current_hp": 180,
+      "def": 0,
+      "atk": 5,
+      "gold": 15,
+      "xp": 10,
+      "check_text": "* Rudinn - ATK 5 DEF 0 - Just doing his job. Probably.",
+      "spare_threshold_hp": 80
+    },
+    "hathy": {
+      "max_hp": 140,
+      "current_hp": 140,
+      "def": 0,
+      "atk": 4,
+      "gold": 12,
+      "xp": 10,
+      "check_text": "* Hathy - ATK 4 DEF 0 - She wears her feelings on her hat.",
+      "spare_threshold_hp": 60
+    }
+  },
+  "assets": {
+    "sprite_rudinn_idle": "assets/sprites/bosses/rudinn_idle.png",
+    "sprite_rudinn_hurt": "assets/sprites/bosses/rudinn_hurt.png",
+    "sprite_hathy_idle": "assets/sprites/bosses/hathy_idle.png",
+    "sprite_hathy_hurt": "assets/sprites/bosses/hathy_hurt.png",
+    "music_battle": "assets/audio/music/battle.ogg",
+    "sfx_rudinn_attack": "assets/audio/sfx/rudinn_swing.ogg",
+    "sfx_hathy_attack": "assets/audio/sfx/hathy_spin.ogg"
+  },
+  "cutscene_intro": [
+    {
+      "speaker": "narrator",
+      "text": "* Two strange creatures emerge from the dark grass.",
+      "delay_ms": 0
+    },
+    {
+      "speaker": "rudinn",
+      "text": "* Halt! Outsiders in the King's forest!",
+      "delay_ms": 400,
+      "expression": "stern"
+    },
+    {
+      "speaker": "hathy",
+      "text": "* Mmmmm! They look suspicious!",
+      "delay_ms": 400,
+      "expression": "suspicious"
+    },
+    {
+      "speaker": "susie",
+      "text": "* We're just passing through.",
+      "delay_ms": 300,
+      "expression": "annoyed"
+    },
+    {
+      "speaker": "rudinn",
+      "text": "* The King's orders: no LIGHTNERS may pass!",
+      "delay_ms": 400,
+      "expression": "stern"
+    },
+    {
+      "speaker": "hathy",
+      "text": "* Plus... they look weird. Fight them!",
+      "delay_ms": 300,
+      "expression": "excited"
+    },
+    {
+      "speaker": "ralsei",
+      "text": "* Oh no. Well — Kris, now's a good time to try fighting them!",
+      "delay_ms": 500,
+      "expression": "nervous"
+    },
+    {
+      "speaker": "ralsei",
+      "text": "* Or sparing them... either works, really.",
+      "delay_ms": 400,
+      "expression": "hopeful"
+    }
+  ],
+  "cutscene_defeat": [
+    {
+      "speaker": "rudinn",
+      "text": "* Ngh... you fight pretty well for a LIGHTNER...",
+      "delay_ms": 0,
+      "expression": "hurt"
+    },
+    {
+      "speaker": "hathy",
+      "text": "* My hat... they almost knocked off my hat...",
+      "delay_ms": 500,
+      "expression": "upset"
+    },
+    {
+      "speaker": "rudinn",
+      "text": "* Fine. We'll... let it go this time.",
+      "delay_ms": 400,
+      "expression": "resigned"
+    },
+    {
+      "speaker": "hathy",
+      "text": "* Mmmm. Just don't do it again.",
+      "delay_ms": 400,
+      "expression": "pouting"
+    }
+  ],
+  "act_menu": [
+    {
+      "id": "check",
+      "label": "Check",
+      "targets": ["rudinn", "hathy"],
+      "effect": "none"
+    },
+    {
+      "id": "flirt",
+      "label": "Flirt",
+      "targets": ["rudinn"],
+      "description": "Flirt awkwardly with Rudinn.",
+      "effect": "pacify_stack",
+      "pacify_value": 1,
+      "flavor_text": "* 'You have a very... angular face.' Rudinn doesn't know how to respond.",
+      "rudinn_response": "* I— what? ...Thank you? I think?"
+    },
+    {
+      "id": "diplomacy",
+      "label": "Diplomacy",
+      "targets": ["hathy"],
+      "description": "Compliment Hathy's hat.",
+      "effect": "pacify_stack",
+      "pacify_value": 1,
+      "flavor_text": "* 'That's a great hat.' Hathy instantly softens.",
+      "hathy_response": "* Oh! ...Oh my. You really think so? Mmmm!"
+    },
+    {
+      "id": "pray",
+      "label": "Pray",
+      "targets": ["all"],
+      "description": "Ralsei calms everyone with a small prayer.",
+      "effect": "heal_party",
+      "heal_amount": 10,
+      "requires_party_member": "ralsei",
+      "flavor_text": "* Ralsei's warm light fills the clearing."
+    },
+    {
+      "id": "distract",
+      "label": "Distract",
+      "targets": ["all"],
+      "description": "Point at something behind them.",
+      "effect": "skip_enemy_turn",
+      "success_rate": 0.5,
+      "flavor_text": "* 'Look over there!' They both look. Sometimes it works.",
+      "fail_text": "* They both look, then back at you. 'Nice try.'"
+    }
+  ],
+  "battle_dialogs": {
+    "player_turn_random": [
+      "* RUDINN: Don't take it personally. Orders are orders.",
+      "* HATHY: Mmmmm. You're not getting past us!",
+      "* RUDINN: ...What exactly ARE you, anyway?",
+      "* HATHY: I really like my hat. Don't touch my hat.",
+      "* RUDINN: I've been on patrol for 400 years. This is the most exciting thing that's happened.",
+      "* HATHY: Mmmm! Mmmm! You look kind of weird.",
+      "* RUDINN: I think that one's a human. We were warned about humans.",
+      "* HATHY: What's a human? Is it dangerous?",
+      "* RUDINN: ...Unclear."
+    ],
+    "low_hp_dialogs": [
+      "* RUDINN: Okay... okay, you can fight. We admit it.",
+      "* HATHY: Mmmm... my hat is ringing...",
+      "* RUDINN: Maybe we should... reconsider this whole patrol thing.",
+      "* HATHY: If we stop fighting, will you pet the hat?"
+    ],
+    "pacify_response": [
+      "* RUDINN: ...Huh. You're being kind of nice for someone we're fighting.",
+      "* HATHY: Mmmmm! ...You're okay, I guess.",
+      "* RUDINN: Don't tell the King.",
+      "* HATHY: The hat agrees. We can stop."
+    ]
+  },
+  "narrative_boxes": [
+    {
+      "trigger": "battle_start",
+      "text": "* Rudinn readies his weapon. Hathy's hat wobbles anxiously.",
+      "color": "yellow"
+    },
+    {
+      "trigger": "rudinn_spare_ready",
+      "text": "* Rudinn seems calmer. He can be spared!",
+      "color": "blue"
+    },
+    {
+      "trigger": "hathy_spare_ready",
+      "text": "* Hathy is appeased. She can be spared!",
+      "color": "blue"
+    },
+    {
+      "trigger": "both_spare_ready",
+      "text": "* Both enemies can be spared!",
+      "color": "blue"
+    }
+  ],
+  "attack_phases": [
+    {
+      "phase_id": 1,
+      "name": "Phase 1 — Guard Duty",
+      "hp_threshold": 180,
+      "hp_exit_threshold": 0,
+      "transition_text": "* Rudinn and Hathy attack together!",
+      "attack_sequence": ["diamond_throw", "hat_spin", "patrol_rush"],
+      "attack_sequence_random": true,
+      "speed_multiplier": 1.0
+    }
+  ],
+  "bullet_patterns": [
+    {
+      "id": "diamond_throw",
+      "name": "Diamond Throw",
+      "description": "Rudinn throws his diamond head — it bounces off walls.",
+      "phase": [1],
+      "attacker": "rudinn",
+      "duration_ms": 3000,
+      "warning_ms": 500,
+      "bullets": [
+        {
+          "type": "diamond",
+          "count": 2,
+          "spawn_edge": "left",
+          "speed_px_per_sec": 180,
+          "size": { "width": 18, "height": 18 },
+          "color": "#FF4444",
+          "damage": 4,
+          "can_be_dodged": true,
+          "pattern": "bouncing",
+          "bounce_count": 3,
+          "bounce_walls": ["top", "bottom"],
+          "fire_delay_ms": 500
+        }
+      ]
+    },
+    {
+      "id": "hat_spin",
+      "name": "Hat Spin",
+      "description": "Hathy launches her spinning hat across the arena.",
+      "phase": [1],
+      "attacker": "hathy",
+      "duration_ms": 2500,
+      "warning_ms": 400,
+      "bullets": [
+        {
+          "type": "hat",
+          "count": 1,
+          "spawn_edge": "top",
+          "speed_px_per_sec": 160,
+          "size": { "width": 30, "height": 14 },
+          "color": "#FF8800",
+          "damage": 3,
+          "can_be_dodged": true,
+          "pattern": "zigzag_horizontal",
+          "zigzag_amplitude_px": 25,
+          "zigzag_frequency": 3,
+          "rotation_speed_deg_per_sec": 360
+        }
+      ]
+    },
+    {
+      "id": "patrol_rush",
+      "name": "Patrol Rush",
+      "description": "Both Rudinn and Hathy rush across the box together.",
+      "phase": [1],
+      "attacker": "both",
+      "duration_ms": 2000,
+      "warning_ms": 600,
+      "bullets": [
+        {
+          "type": "rudinn_body",
+          "count": 1,
+          "spawn_edge": "left",
+          "speed_px_per_sec": 220,
+          "size": { "width": 20, "height": 28 },
+          "color": "#FF4444",
+          "damage": 5,
+          "can_be_dodged": true,
+          "pattern": "straight_horizontal",
+          "y_anchor": "top",
+          "y_offset": 20
+        },
+        {
+          "type": "hathy_body",
+          "count": 1,
+          "spawn_edge": "right",
+          "speed_px_per_sec": 220,
+          "size": { "width": 20, "height": 28 },
+          "color": "#FF8800",
+          "damage": 4,
+          "can_be_dodged": true,
+          "pattern": "straight_horizontal",
+          "direction": "right_to_left",
+          "y_anchor": "bottom",
+          "y_offset": -20
+        }
+      ]
+    }
+  ]
+}

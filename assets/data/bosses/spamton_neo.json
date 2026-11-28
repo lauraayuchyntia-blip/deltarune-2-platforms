@@ -1,0 +1,610 @@
+{
+  "schema_version": "1.0.0",
+  "meta": {
+    "id": "spamton_neo",
+    "name": "Spamton NEO",
+    "title": "BIG SHOT",
+    "chapter": 2,
+    "location": "Trash Zone — Basement",
+    "difficulty": "optional_boss",
+    "is_spare_able": true,
+    "spare_condition": "Tekan tombol di dalam badan Spamton NEO (muncul sebagai peluru putih khusus selama Yellow SOUL phase). Susie masuk ke dalam mech dan menekan tombol dari dalam.",
+    "special_mechanics": [
+      {
+        "id": "yellow_soul",
+        "name": "Yellow SOUL Mode",
+        "description": "Soul Kris berubah menjadi KUNING. Soul tidak bisa bergerak ke kiri/kanan, hanya bisa menembak ke atas. Hindari peluru dari bawah.",
+        "trigger_condition": "phase2_start",
+        "soul_color": "#FFFF00",
+        "controls": {
+          "move": "left_right_only",
+          "action": "shoot_upward",
+          "bullet_damage": 5,
+          "fire_rate_ms": 200
+        }
+      },
+      {
+        "id": "puppet_strings",
+        "name": "Puppet Strings",
+        "description": "Spamton NEO menarik soul dengan string — soul bergerak ke arah tertentu secara paksa. Pemain harus melawan tarikan ini.",
+        "trigger_condition": "hp_below_50pct"
+      },
+      {
+        "id": "inner_button",
+        "name": "Inner Button",
+        "description": "Selama Yellow SOUL phase, ada peluru putih besar yang lambat — itu adalah tombol. Susie bisa memasukinya. Tekan saat tepat untuk mengakhiri battle.",
+        "trigger_condition": "yellow_soul_active",
+        "button_spawn_interval_ms": 8000,
+        "button_size": { "width": 40, "height": 40 },
+        "button_color": "#FFFFFF",
+        "button_speed_px_per_sec": 50
+      }
+    ],
+    "description": "Spamton — mantan salesman sukses yang jatuh dari puncak. Kini menjadi NEO: boneka raksasa yang dioperasikan dari dalam. Ia menginginkan kebebasan dari 'string' yang mengikatnya — tapi tidak tahu cara memintanya.",
+    "tags": ["chapter2", "optional", "secret_boss", "spamton", "puppet", "yellow_soul", "big_shot"]
+  },
+  "stats": {
+    "max_hp": 3500,
+    "current_hp": 3500,
+    "def": 0,
+    "atk": 16,
+    "gold": 0,
+    "xp": 2000,
+    "check_text": "* Spamton NEO - ATK 16 DEF 0 - A BIG SHOT! Strings sold separately.",
+    "spare_threshold_hp": 0,
+    "spare_condition_note": "Tidak bisa diSpare dengan ACT biasa. Hanya bisa dengan menekan inner button."
+  },
+  "assets": {
+    "sprite_idle": "assets/sprites/bosses/spamton_neo_idle.png",
+    "sprite_hurt": "assets/sprites/bosses/spamton_neo_hurt.png",
+    "sprite_phase2": "assets/sprites/bosses/spamton_neo_phase2.png",
+    "sprite_broken": "assets/sprites/bosses/spamton_neo_broken.png",
+    "sprite_spamton_small": "assets/sprites/bosses/spamton_small.png",
+    "music_battle": "assets/audio/music/spamton_battle.ogg",
+    "music_phase2": "assets/audio/music/AUDIO_DARKNESS.ogg",
+    "sfx_attack": "assets/audio/sfx/spamton_laugh.ogg",
+    "sfx_puppet_string": "assets/audio/sfx/puppet_string.ogg",
+    "sfx_button_press": "assets/audio/sfx/button_press.ogg",
+    "sfx_yellow_soul": "assets/audio/sfx/yellow_soul_activate.ogg"
+  },
+  "cutscene_intro": [
+    {
+      "speaker": "narrator",
+      "text": "* The elevator descends into the trash basement.",
+      "delay_ms": 0
+    },
+    {
+      "speaker": "narrator",
+      "text": "* At the bottom, something enormous stirs in the dark.",
+      "delay_ms": 800
+    },
+    {
+      "speaker": "spamton",
+      "text": "* [[Hee hee hee!]]",
+      "delay_ms": 500,
+      "expression": "manic",
+      "glitch_text": true
+    },
+    {
+      "speaker": "spamton",
+      "text": "* YOU CAME!! [[Your]] LIGHTNER friends came to [[help]] me!!",
+      "delay_ms": 400,
+      "expression": "excited",
+      "glitch_text": true
+    },
+    {
+      "speaker": "kris",
+      "text": "* (What is that thing?)",
+      "delay_ms": 500,
+      "expression": "alarmed"
+    },
+    {
+      "speaker": "spamton",
+      "text": "* Don't you [[recognize]] me?! It's me! [[SPAMTON]]!",
+      "delay_ms": 400,
+      "expression": "frantic",
+      "glitch_text": true
+    },
+    {
+      "speaker": "spamton",
+      "text": "* I found it!! The [[BIG SHOT]] machine!!",
+      "delay_ms": 400,
+      "expression": "triumphant",
+      "glitch_text": true
+    },
+    {
+      "speaker": "spamton",
+      "text": "* With this BODY... I'll [[cut]] the strings!! I'll be [[FREE]]!!",
+      "delay_ms": 500,
+      "expression": "desperate",
+      "glitch_text": true
+    },
+    {
+      "speaker": "susie",
+      "text": "* He wants us to... cut his strings?",
+      "delay_ms": 400,
+      "expression": "confused"
+    },
+    {
+      "speaker": "ralsei",
+      "text": "* I think he means he wants freedom. But... this machine...",
+      "delay_ms": 400,
+      "expression": "worried"
+    },
+    {
+      "speaker": "spamton",
+      "text": "* [[Please.]] [[Make me]] a [[BIG SHOT.]]",
+      "delay_ms": 600,
+      "expression": "pleading",
+      "glitch_text": true
+    },
+    {
+      "speaker": "narrator",
+      "text": "* The enormous puppet raises its arms. Lasers appear.",
+      "delay_ms": 500
+    },
+    {
+      "speaker": "narrator",
+      "text": "* It doesn't know how to ask without fighting.",
+      "delay_ms": 600
+    }
+  ],
+  "cutscene_yellow_soul": [
+    {
+      "speaker": "narrator",
+      "text": "* Something shifts. Your SOUL turns YELLOW.",
+      "delay_ms": 0,
+      "trigger_condition": "phase2_start"
+    },
+    {
+      "speaker": "narrator",
+      "text": "* You can't move freely anymore — only side to side.",
+      "delay_ms": 600
+    },
+    {
+      "speaker": "narrator",
+      "text": "* But you can fire upward.",
+      "delay_ms": 500
+    },
+    {
+      "speaker": "spamton",
+      "text": "* [[Fight me.]] [[Make me]] feel [[something.]]",
+      "delay_ms": 500,
+      "expression": "hollow",
+      "glitch_text": true
+    },
+    {
+      "speaker": "narrator",
+      "text": "* Among the bullets, something white and slow descends.",
+      "delay_ms": 700
+    },
+    {
+      "speaker": "narrator",
+      "text": "* Is that... a button?",
+      "delay_ms": 500
+    }
+  ],
+  "cutscene_button_pressed": [
+    {
+      "speaker": "narrator",
+      "text": "* Susie dives into the mech.",
+      "delay_ms": 0,
+      "trigger_condition": "button_interacted"
+    },
+    {
+      "speaker": "narrator",
+      "text": "* She finds a button inside. Cold metal. No label.",
+      "delay_ms": 600
+    },
+    {
+      "speaker": "narrator",
+      "text": "* She presses it.",
+      "delay_ms": 800
+    },
+    {
+      "speaker": "narrator",
+      "text": "* The mech shudders. The strings — she can see them now.",
+      "delay_ms": 700
+    },
+    {
+      "speaker": "narrator",
+      "text": "* They snap.",
+      "delay_ms": 1000
+    }
+  ],
+  "cutscene_defeat": [
+    {
+      "speaker": "narrator",
+      "text": "* The enormous puppet collapses.",
+      "delay_ms": 0
+    },
+    {
+      "speaker": "narrator",
+      "text": "* From inside, something small tumbles out.",
+      "delay_ms": 700
+    },
+    {
+      "speaker": "narrator",
+      "text": "* It's Spamton. The real Spamton — tiny, crumpled.",
+      "delay_ms": 600
+    },
+    {
+      "speaker": "spamton",
+      "text": "* ...Ha. Ha ha.",
+      "delay_ms": 800,
+      "expression": "exhausted",
+      "glitch_text": false
+    },
+    {
+      "speaker": "spamton",
+      "text": "* Is this... what freedom feels like?",
+      "delay_ms": 600,
+      "expression": "wondering"
+    },
+    {
+      "speaker": "spamton",
+      "text": "* ...It's cold.",
+      "delay_ms": 800,
+      "expression": "hollow"
+    },
+    {
+      "speaker": "narrator",
+      "text": "* He looks at his hands. The strings are gone.",
+      "delay_ms": 600
+    },
+    {
+      "speaker": "narrator",
+      "text": "* He laughs again. This time, it sounds real.",
+      "delay_ms": 800
+    },
+    {
+      "speaker": "spamton",
+      "text": "* ...Thank you. [[BIG SHOT.]]",
+      "delay_ms": 1000,
+      "expression": "grateful",
+      "glitch_text": true
+    }
+  ],
+  "act_menu": [
+    {
+      "id": "check",
+      "label": "Check",
+      "description": "* Spamton NEO - ATK 16 DEF 0",
+      "effect": "none"
+    },
+    {
+      "id": "offer_deal",
+      "label": "Offer a Deal",
+      "description": "Offer Spamton a deal (he loves deals).",
+      "effect": "tension_down",
+      "tension_value": -10,
+      "flavor_text": "* 'I'll make you a deal.' Spamton's eye twitches. He's interested.",
+      "spamton_response": "* [[YES]]!! [[Tell me more]]!! What [[price]] are you offering?!"
+    },
+    {
+      "id": "call_name",
+      "label": "Say His Name",
+      "description": "Call him by name — 'Spamton'.",
+      "effect": "pacify_stack",
+      "pacify_value": 1,
+      "flavor_text": "* 'Spamton.' He pauses. It's the first time anyone's said it like that — not mocking.",
+      "spamton_response": "* ...[[You]] said my name. ...[[You really said it.]]"
+    },
+    {
+      "id": "press_button",
+      "label": "Press the Button",
+      "description": "Susie dives into the mech to press the inner button.",
+      "effect": "spare_trigger",
+      "requires_party_member": "susie",
+      "requires_condition": "yellow_soul_active",
+      "requires_condition_note": "Only available during Yellow SOUL phase when inner button is visible",
+      "flavor_text": "* Susie grabs the button with both hands.",
+      "is_true_spare": true
+    },
+    {
+      "id": "pray",
+      "label": "Pray",
+      "description": "Ralsei prays.",
+      "effect": "heal_party",
+      "heal_amount": 40,
+      "requires_party_member": "ralsei",
+      "flavor_text": "* Ralsei prays quietly. Even Spamton NEO seems briefly still."
+    }
+  ],
+  "battle_dialogs": {
+    "player_turn_random": [
+      "* [[Are you enjoying]] the [[SHOW]]?! [[Limited time offer]]!!",
+      "* [[Only YOU]] can [[make me]] a [[BIG SHOT]]!!",
+      "* [[Hee hee]]! Are you [[trying]] your [[best]]?! [[Not enough]]!!",
+      "* [[The strings]]... they're [[always]] there... but [[not today]]!!",
+      "* [[Don't you want]] to be a [[BIG SHOT]] too?! [[Introductory price]]!!",
+      "* [[I used to]] have [[everything]]! [[Now I have THIS]]!!",
+      "* [[Fight me harder]]!! [[Make me FEEL it]]!!",
+      "* [[Remember me]]? [[No? Nobody does.]] [[That's fine.]]",
+      "* [[Cut the strings]]!! [[Please!! Cut them!!]]",
+      "* [[You can't]] leave [[until]] one of us [[wins]]!! [[Deal?!]]"
+    ],
+    "low_hp_dialogs": [
+      "* [[I'm... running out of...]] [[OFFERS]]...",
+      "* [[Is this...]] what it [[feels like]]... to [[lose]]...",
+      "* [[Don't stop...]] [[not yet]]...",
+      "* [[Please...]] [[just]] a little [[more]]...",
+      "* [[The button...]] [[can you see it]]?... [[it's right there]]..."
+    ],
+    "yellow_soul_dialog": [
+      "* [[Look at you]]! [[Fighting back]]! [[That's the spirit]]!!",
+      "* [[The white one]]... [[that's the key]]... [[do you see it]]?",
+      "* [[Shoot me]]! [[Aim true]]! [[Become a BIG SHOT]]!",
+      "* [[The strings are]] almost [[gone]]... [[almost]]...",
+      "* [[Push through]]! [[Keep going]]! [[Not long now]]!"
+    ],
+    "pacify_response": [
+      "* ...[[You said]] my name.",
+      "* [[Nobody...]] says it like [[that]].",
+      "* [[What]] are you [[offering]]? [[Tell me.]]",
+      "* [[Is this...]] a [[deal]] I can [[take]]?"
+    ]
+  },
+  "narrative_boxes": [
+    {
+      "trigger": "battle_start",
+      "text": "* Spamton NEO looms over the battle box. The strings are everywhere.",
+      "color": "yellow"
+    },
+    {
+      "trigger": "hp_below_60pct",
+      "text": "* The mech shudders. Something inside is shifting.",
+      "color": "yellow",
+      "one_time": true
+    },
+    {
+      "trigger": "yellow_soul_activate",
+      "text": "* Your SOUL turns YELLOW! Move sideways and shoot! Look for the white button!",
+      "color": "yellow",
+      "one_time": true
+    },
+    {
+      "trigger": "button_visible",
+      "text": "* There's a white button in the bullet stream! Can Susie reach it?",
+      "color": "blue",
+      "one_time": true
+    },
+    {
+      "trigger": "puppet_strings_active",
+      "text": "* Strings are pulling your SOUL! Move against them!",
+      "color": "red"
+    }
+  ],
+  "attack_phases": [
+    {
+      "phase_id": 1,
+      "name": "Phase 1 — BIG SHOT",
+      "hp_threshold": 3500,
+      "hp_exit_threshold": 1750,
+      "transition_text": "* Spamton NEO unleashes a laser barrage!",
+      "attack_sequence": ["laser_barrage", "phone_spam", "puppet_string_pull", "gatling_beam"],
+      "attack_sequence_random": false,
+      "speed_multiplier": 1.0,
+      "soul_color": "red"
+    },
+    {
+      "phase_id": 2,
+      "name": "Phase 2 — Yellow SOUL",
+      "hp_threshold": 1750,
+      "hp_exit_threshold": 0,
+      "transition_text": "* Your SOUL changes color! Spamton NEO shifts tactics!",
+      "attack_sequence": ["yellow_soul_wave", "string_pull", "inner_button_spawn", "laser_rain"],
+      "attack_sequence_random": true,
+      "speed_multiplier": 1.3,
+      "soul_color": "yellow",
+      "music_change": "AUDIO_DARKNESS.ogg"
+    }
+  ],
+  "bullet_patterns": [
+    {
+      "id": "laser_barrage",
+      "name": "Laser Barrage",
+      "description": "Spamton fires lasers from his arms in alternating patterns.",
+      "phase": [1],
+      "duration_ms": 4000,
+      "warning_ms": 600,
+      "bullets": [
+        {
+          "type": "laser_beam",
+          "count": 6,
+          "spawn_edge": "top",
+          "speed_px_per_sec": 300,
+          "size": { "width": 10, "height": 36 },
+          "color": "#FF0066",
+          "damage": 10,
+          "can_be_dodged": true,
+          "pattern": "aimed_vertical",
+          "aim_at_player": true,
+          "aim_jitter_px": 15,
+          "fire_delay_ms": 300
+        }
+      ]
+    },
+    {
+      "id": "phone_spam",
+      "name": "Phone Spam",
+      "description": "Ringing phones rain down — they explode on impact.",
+      "phase": [1],
+      "duration_ms": 3500,
+      "warning_ms": 400,
+      "bullets": [
+        {
+          "type": "phone",
+          "count": 10,
+          "spawn_edge": "top",
+          "speed_px_per_sec": 180,
+          "size": { "width": 16, "height": 20 },
+          "color": "#888888",
+          "damage": 7,
+          "can_be_dodged": true,
+          "pattern": "falling_rain",
+          "wave_count": 2,
+          "wave_delay_ms": 800,
+          "spread_distribution": "random",
+          "explode_on_land": true,
+          "explosion_radius_px": 20,
+          "explosion_damage": 5
+        }
+      ]
+    },
+    {
+      "id": "puppet_string_pull",
+      "name": "Puppet String Pull",
+      "description": "Invisible strings grab the soul and pull it in a direction.",
+      "phase": [1, 2],
+      "duration_ms": 2500,
+      "warning_ms": 800,
+      "bullets": [
+        {
+          "type": "pull_field",
+          "count": 1,
+          "spawn_edge": "none",
+          "speed_px_per_sec": 0,
+          "size": { "width": 160, "height": 120 },
+          "color": "#FFFFFF22",
+          "damage": 0,
+          "can_be_dodged": false,
+          "pattern": "soul_pull",
+          "pull_direction": "random",
+          "pull_force_px_per_sec": 80,
+          "pull_duration_ms": 2000,
+          "effect": "soul_displacement",
+          "wall_damage": 8,
+          "wall_damage_note": "Pemain yang dihantam dinding akibat tarikan mendapat damage"
+        }
+      ]
+    },
+    {
+      "id": "gatling_beam",
+      "name": "Gatling Beam",
+      "description": "Rapid-fire gatling cannon sweeps across the box.",
+      "phase": [1],
+      "duration_ms": 3000,
+      "warning_ms": 500,
+      "bullets": [
+        {
+          "type": "gatling_bullet",
+          "count": 30,
+          "spawn_edge": "top",
+          "speed_px_per_sec": 350,
+          "size": { "width": 8, "height": 8 },
+          "color": "#FF4400",
+          "damage": 6,
+          "can_be_dodged": true,
+          "pattern": "gatling_sweep",
+          "sweep_direction": "left_to_right",
+          "fire_delay_ms": 60
+        }
+      ]
+    },
+    {
+      "id": "yellow_soul_wave",
+      "name": "Yellow Soul Wave",
+      "description": "During Yellow SOUL: bullets rise from the BOTTOM. Player shoots upward.",
+      "phase": [2],
+      "duration_ms": 5000,
+      "warning_ms": 300,
+      "soul_mode": "yellow",
+      "bullets": [
+        {
+          "type": "rising_orb",
+          "count": 15,
+          "spawn_edge": "bottom",
+          "speed_px_per_sec": 130,
+          "size": { "width": 12, "height": 12 },
+          "color": "#FF0066",
+          "damage": 8,
+          "can_be_dodged": true,
+          "pattern": "rising_wave",
+          "wave_count": 3,
+          "wave_delay_ms": 1000,
+          "spread_distribution": "random",
+          "direction": "bottom_to_top"
+        }
+      ]
+    },
+    {
+      "id": "string_pull",
+      "name": "String Pull (Phase 2)",
+      "description": "Stronger string pulls during Yellow SOUL phase.",
+      "phase": [2],
+      "duration_ms": 3000,
+      "warning_ms": 600,
+      "soul_mode": "yellow",
+      "bullets": [
+        {
+          "type": "pull_field",
+          "count": 1,
+          "spawn_edge": "none",
+          "speed_px_per_sec": 0,
+          "size": { "width": 160, "height": 120 },
+          "color": "#FFFFFF33",
+          "damage": 0,
+          "can_be_dodged": false,
+          "pattern": "soul_pull",
+          "pull_direction": "random",
+          "pull_force_px_per_sec": 110,
+          "pull_duration_ms": 2500,
+          "effect": "soul_displacement",
+          "wall_damage": 10
+        }
+      ]
+    },
+    {
+      "id": "inner_button_spawn",
+      "name": "Inner Button Spawn",
+      "description": "A white button slowly descends — Susie can enter it.",
+      "phase": [2],
+      "duration_ms": 8000,
+      "warning_ms": 0,
+      "soul_mode": "yellow",
+      "interval_ms": 8000,
+      "bullets": [
+        {
+          "type": "inner_button",
+          "count": 1,
+          "spawn_edge": "top",
+          "speed_px_per_sec": 50,
+          "size": { "width": 40, "height": 40 },
+          "color": "#FFFFFF",
+          "damage": 0,
+          "can_be_dodged": false,
+          "pattern": "falling_slow",
+          "is_interactable": true,
+          "interact_action": "press_button",
+          "interact_requires": "susie"
+        }
+      ]
+    },
+    {
+      "id": "laser_rain",
+      "name": "Laser Rain",
+      "description": "Lasers rain from the top during Yellow SOUL — dodge sideways.",
+      "phase": [2],
+      "duration_ms": 4000,
+      "warning_ms": 500,
+      "soul_mode": "yellow",
+      "bullets": [
+        {
+          "type": "laser_beam",
+          "count": 8,
+          "spawn_edge": "top",
+          "speed_px_per_sec": 220,
+          "size": { "width": 10, "height": 32 },
+          "color": "#FF44AA",
+          "damage": 9,
+          "can_be_dodged": true,
+          "pattern": "falling_rain",
+          "wave_count": 2,
+          "wave_delay_ms": 1200,
+          "spread_distribution": "even"
+        }
+      ]
+    }
+  ]
+}

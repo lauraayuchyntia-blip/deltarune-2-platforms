@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0.0",
+  "meta": {
+    "id": "chapter1",
+    "title": "Chapter 1 — A Familiar Darkness",
+    "subtitle": "The Dark World beneath the library",
+    "description": "Kris dan Susie tersedot ke Dark World di balik lemari. Mereka bertemu Ralsei dan harus melintasi Card Castle untuk menghadapi Chaos King.",
+    "total_encounters": 7,
+    "optional_encounters": 1
+  },
+  "encounter_order": [
+    {
+      "order": 1,
+      "id": "enc_rudinn_intro",
+      "type": "tutorial",
+      "location": "Forest of Beginnings",
+      "boss_ref": "rudinn_hathy",
+      "optional": false,
+      "unlock_condition": null,
+      "reward": { "gold": 0, "xp": 20 },
+      "notes": "Tutorial battle — mengajarkan dasar FIGHT/ACT/SPARE"
+    },
+    {
+      "order": 2,
+      "id": "enc_lancer_susie_field",
+      "type": "story",
+      "location": "Field Road — first encounter",
+      "boss_ref": "lancer_susie",
+      "optional": false,
+      "unlock_condition": null,
+      "reward": { "gold": 60, "xp": 0 },
+      "notes": "Susie bergabung sebagai party member setelah fight"
+    },
+    {
+      "order": 3,
+      "id": "enc_lancer_classroom",
+      "type": "story",
+      "location": "Card Castle — classroom trap",
+      "boss_ref": "lancer_susie",
+      "variant": "lancer_alone",
+      "optional": false,
+      "unlock_condition": null,
+      "reward": { "gold": 80, "xp": 50 },
+      "notes": "Lancer sendirian. Susie berada di pihak Lancer sementara"
+    },
+    {
+      "order": 4,
+      "id": "enc_rouxls",
+      "type": "story",
+      "location": "Card Castle — Rouxls Kaard's puzzle room",
+      "boss_ref": "rouxls_kaard",
+      "optional": false,
+      "unlock_condition": null,
+      "reward": { "gold": 60, "xp": 30 },
+      "notes": "Rouxls Kaard — puzzle-trap fight, bisa diSpare dengan mudah"
+    },
+    {
+      "order": 5,
+      "id": "enc_lancer_susie_reunite",
+      "type": "story",
+      "location": "Card Castle — throne antechamber",
+      "boss_ref": "lancer_susie",
+      "variant": "susie_lancer_vs_party",
+      "optional": false,
+      "unlock_condition": null,
+      "reward": { "gold": 0, "xp": 0 },
+      "notes": "Susie & Lancer vs Kris+Ralsei. Susie rejoins setelah battle"
+    },
+    {
+      "order": 6,
+      "id": "enc_chaos_king",
+      "type": "main_boss",
+      "location": "Card Castle — Throne Room",
+      "boss_ref": "chaos_king",
+      "optional": false,
+      "unlock_condition": null,
+      "reward": { "gold": 200, "xp": 500 },
+      "notes": "Bos utama Chapter 1. DARKNERS menjadi batu setelah LIGHTNERS pergi"
+    },
+    {
+      "order": 7,
+      "id": "enc_jevil",
+      "type": "optional_boss",
+      "location": "Card Castle — Basement Dungeon",
+      "boss_ref": "jevil",
+      "optional": true,
+      "unlock_condition": {
+        "type": "puzzle",
+        "description": "Selesaikan puzzle geladak untuk buka kunci penjara Jevil"
+      },
+      "reward": { "gold": 300, "xp": 1600, "item": "devilsknife" },
+      "notes": "Secret boss. Bisa di-Spare dengan Pacify 3x. Reward: Devilsknife / Jevilstail"
+    }
+  ],
+  "chapter_rewards": {
+    "completion": {
+      "item": "susie_joins_party",
+      "description": "Susie bergabung permanen sebagai party member"
+    },
+    "pacifist_bonus": {
+      "condition": "Spare semua musuh di chapter ini",
+      "reward": "Ralsei's Fluffy Hat"
+    }
+  }
+}

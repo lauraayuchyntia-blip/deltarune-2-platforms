@@ -1,0 +1,545 @@
+{
+  "schema_version": "1.0.0",
+  "meta": {
+    "id": "queen",
+    "name": "Queen",
+    "title": "THE QUEEN OF CYBER CITY",
+    "chapter": 2,
+    "location": "Queen's Mansion — Throne Room & Highway",
+    "difficulty": "main_boss",
+    "is_spare_able": true,
+    "spare_condition": "Setelah Phase 2 selesai, Noelle berbicara pada Queen. ACT: Tell Noelle the Truth pada saat yang tepat.",
+    "variants": [
+      { "id": "phase1_intro", "name": "Queen — Scripted Intro", "hp_override": 1, "scripted": true },
+      { "id": "phase_full", "name": "Queen — Full Fight", "hp_override": 3200 },
+      { "id": "giant_mech", "name": "Queen — Giant Mech", "hp_override": 4000 }
+    ],
+    "description": "Queen — penguasa Cyber City yang sarkastik, melodramatik, dan terobsesi dengan listrik. Di balik kepribadiannya yang teatrikal, ia percaya bahwa kebahagiaan manusia bisa dipaksakan.",
+    "tags": ["chapter2", "main_boss", "queen", "cyber", "electric", "mech"]
+  },
+  "stats": {
+    "max_hp": 3200,
+    "current_hp": 3200,
+    "def": 2,
+    "atk": 14,
+    "gold": 200,
+    "xp": 400,
+    "check_text": "* Queen - ATK 14 DEF 2 - Ruler of Cyber City. Enthusiastic about electricity.",
+    "spare_threshold_hp": 800
+  },
+  "assets": {
+    "sprite_idle": "assets/sprites/bosses/queen_idle.png",
+    "sprite_hurt": "assets/sprites/bosses/queen_hurt.png",
+    "sprite_mech": "assets/sprites/bosses/queen_mech.png",
+    "sprite_mech_broken": "assets/sprites/bosses/queen_mech_broken.png",
+    "music_battle": "assets/audio/music/queen_boss.ogg",
+    "music_mech": "assets/audio/music/queen_boss.ogg",
+    "sfx_attack": "assets/audio/sfx/queen_zap.ogg",
+    "sfx_laugh": "assets/audio/sfx/queen_laugh.ogg",
+    "sfx_mech": "assets/audio/sfx/queen_mech_stomp.ogg"
+  },
+  "cutscene_intro": [
+    {
+      "speaker": "narrator",
+      "text": "* The throne room hums with electrical energy.",
+      "delay_ms": 0
+    },
+    {
+      "speaker": "narrator",
+      "text": "* On an enormous screen-throne sits a figure in white and black.",
+      "delay_ms": 700
+    },
+    {
+      "speaker": "queen",
+      "text": "* Oh, hello! You must be the LIGHTNERS everyone's been talking about!",
+      "delay_ms": 500,
+      "expression": "cheerful"
+    },
+    {
+      "speaker": "queen",
+      "text": "* I am Queen! Queen of this city, this world, this VIBE.",
+      "delay_ms": 400,
+      "expression": "dramatic"
+    },
+    {
+      "speaker": "susie",
+      "text": "* ...The vibe?",
+      "delay_ms": 400,
+      "expression": "confused"
+    },
+    {
+      "speaker": "queen",
+      "text": "* Don't question the vibe, darling.",
+      "delay_ms": 400,
+      "expression": "smug"
+    },
+    {
+      "speaker": "queen",
+      "text": "* Now! You've been very naughty, sneaking around MY mansion.",
+      "delay_ms": 500,
+      "expression": "stern"
+    },
+    {
+      "speaker": "queen",
+      "text": "* So I'm going to have to PUNISH you.",
+      "delay_ms": 400,
+      "expression": "cheerful"
+    },
+    {
+      "speaker": "queen",
+      "text": "* Don't worry, it'll be VERY educational! For me, anyway.",
+      "delay_ms": 500,
+      "expression": "grin"
+    },
+    {
+      "speaker": "ralsei",
+      "text": "* Please wait— can't we talk this out?",
+      "delay_ms": 400,
+      "expression": "worried"
+    },
+    {
+      "speaker": "queen",
+      "text": "* Talk? BORING. I prefer ELECTRICITY.",
+      "delay_ms": 300,
+      "expression": "excited"
+    },
+    {
+      "speaker": "narrator",
+      "text": "* Queen cracks her knuckles with a sound like a thunderstorm.",
+      "delay_ms": 500
+    }
+  ],
+  "cutscene_mech_intro": [
+    {
+      "speaker": "narrator",
+      "text": "* Queen retreats toward the highway.",
+      "delay_ms": 0,
+      "trigger_condition": "phase_full_defeated"
+    },
+    {
+      "speaker": "queen",
+      "text": "* Hmm! You ARE stronger than expected.",
+      "delay_ms": 500,
+      "expression": "intrigued"
+    },
+    {
+      "speaker": "queen",
+      "text": "* Fine. I'll stop holding back.",
+      "delay_ms": 400,
+      "expression": "serious"
+    },
+    {
+      "speaker": "narrator",
+      "text": "* A massive machine rises from beneath the highway.",
+      "delay_ms": 600
+    },
+    {
+      "speaker": "queen",
+      "text": "* Say hello to MY GIANT MECH.",
+      "delay_ms": 400,
+      "expression": "triumphant"
+    },
+    {
+      "speaker": "susie",
+      "text": "* Of course she has a giant mech.",
+      "delay_ms": 400,
+      "expression": "resigned"
+    },
+    {
+      "speaker": "queen",
+      "text": "* ALL great rulers have a giant mech, darling.",
+      "delay_ms": 400,
+      "expression": "smug"
+    }
+  ],
+  "cutscene_defeat": [
+    {
+      "speaker": "narrator",
+      "text": "* The mech sparks and smokes. Queen climbs out, disheveled.",
+      "delay_ms": 0
+    },
+    {
+      "speaker": "queen",
+      "text": "* ...Hm. That was more fun than I expected.",
+      "delay_ms": 700,
+      "expression": "amused"
+    },
+    {
+      "speaker": "noelle",
+      "text": "* Queen... why are you doing all this?",
+      "delay_ms": 500,
+      "expression": "earnest"
+    },
+    {
+      "speaker": "queen",
+      "text": "* Because I want everyone to be happy, obviously.",
+      "delay_ms": 500,
+      "expression": "matter_of_fact"
+    },
+    {
+      "speaker": "noelle",
+      "text": "* But... you can't MAKE people happy.",
+      "delay_ms": 500,
+      "expression": "gentle"
+    },
+    {
+      "speaker": "queen",
+      "text": "* ...Hm.",
+      "delay_ms": 1500,
+      "expression": "thoughtful"
+    },
+    {
+      "speaker": "queen",
+      "text": "* That is... a very good point, actually.",
+      "delay_ms": 700,
+      "expression": "surprised"
+    },
+    {
+      "speaker": "queen",
+      "text": "* Annoying. I hate when people make good points.",
+      "delay_ms": 500,
+      "expression": "pouting"
+    },
+    {
+      "speaker": "narrator",
+      "text": "* Queen looks out at the city. Something in her expression softens.",
+      "delay_ms": 600
+    }
+  ],
+  "act_menu": [
+    {
+      "id": "check",
+      "label": "Check",
+      "description": "* Queen - ATK 14 DEF 2",
+      "effect": "none"
+    },
+    {
+      "id": "flatter",
+      "label": "Flatter",
+      "description": "Compliment Queen on her throne room.",
+      "effect": "tension_down",
+      "tension_value": -20,
+      "flavor_text": "* 'Wow, great mansion.' Queen seems genuinely pleased.",
+      "queen_response": "* Thank you! I designed it myself. The electrical grid alone took three hundred years."
+    },
+    {
+      "id": "question",
+      "label": "Question",
+      "description": "Ask Queen about her plans.",
+      "effect": "reveal_lore",
+      "flavor_text": "* 'What ARE you trying to do?' Queen is delighted someone asked.",
+      "queen_response": "* I'm GLAD you asked! You see, happiness is simply a voltage problem..."
+    },
+    {
+      "id": "noelle_talk",
+      "label": "Let Noelle Talk",
+      "description": "Have Noelle speak directly with Queen.",
+      "effect": "pacify_stack",
+      "pacify_value": 1,
+      "requires_party_member": "noelle",
+      "flavor_text": "* Noelle steps forward. Queen listens. Actually listens.",
+      "flavor_text_max": "* Queen is genuinely moved by Noelle's words."
+    },
+    {
+      "id": "pray",
+      "label": "Pray",
+      "description": "Ralsei's calming prayer.",
+      "effect": "heal_party",
+      "heal_amount": 30,
+      "requires_party_member": "ralsei",
+      "flavor_text": "* Ralsei hums. Queen rolls her eyes but attacks slightly less hard."
+    }
+  ],
+  "battle_dialogs": {
+    "player_turn_random": [
+      "* Is that the best you can do? DISAPPOINTING.",
+      "* I've been electrocuted by better.",
+      "* You know, most people just bow and apologize. Much quicker.",
+      "* ZAP! Did you feel that? That was for fun.",
+      "* My city runs on 10,000 volts, darling. What's your power source?",
+      "* Ooh! You're actually trying! Adorable!",
+      "* Don't look so tired. We've barely started.",
+      "* I could do this all day. Literally. I don't get tired.",
+      "* You're making me WORK for this. Rude. I love it.",
+      "* The electrical bill for this fight is going to be ENORMOUS."
+    ],
+    "low_hp_dialogs": [
+      "* Oh. OH. You're actually good at this.",
+      "* Fine. Fine! I'm mildly impressed.",
+      "* This is embarrassing. I will NOT be telling anyone about this.",
+      "* You know, most guests just admire the architecture.",
+      "* I should have used more voltage from the start."
+    ],
+    "enraged_dialogs": [
+      "* THAT IS IT. MAXIMUM VOLTAGE.",
+      "* YOU ASKED FOR THE MECH. YOU ASKED FOR IT.",
+      "* This whole city runs on MY energy! And so will you!",
+      "* ZAP ZAP ZAP ZAP ZAP—"
+    ],
+    "pacify_response": [
+      "* ...Hm. You make an interesting argument.",
+      "* Are you saying happiness can't be imposed? How... inconvenient.",
+      "* Noelle... you've grown up a little since I last saw you.",
+      "* I'm listening. For now. Don't waste it."
+    ]
+  },
+  "narrative_boxes": [
+    {
+      "trigger": "battle_start",
+      "text": "* The air crackles with electricity. Queen's eyes light up — literally.",
+      "color": "yellow"
+    },
+    {
+      "trigger": "hp_below_60pct",
+      "text": "* Queen steps up her voltage. This is getting serious.",
+      "color": "yellow",
+      "one_time": true
+    },
+    {
+      "trigger": "phase2_transition",
+      "text": "* Queen retreats! She's not done yet...",
+      "color": "red",
+      "one_time": true
+    },
+    {
+      "trigger": "mech_phase_start",
+      "text": "* Giant Mech engaged! The highway shakes!",
+      "color": "red",
+      "one_time": true
+    },
+    {
+      "trigger": "can_spare",
+      "text": "* Have Noelle talk to Queen! She might listen.",
+      "color": "blue"
+    }
+  ],
+  "attack_phases": [
+    {
+      "phase_id": 1,
+      "name": "Phase 1 — Royal Voltage",
+      "hp_threshold": 3200,
+      "hp_exit_threshold": 1600,
+      "transition_text": "* Queen sends a jolt of electricity toward the battle box!",
+      "attack_sequence": ["lightning_bolt", "electric_grid", "orb_burst"],
+      "attack_sequence_random": false,
+      "speed_multiplier": 1.0
+    },
+    {
+      "phase_id": 2,
+      "name": "Phase 2 — Cyber Assault",
+      "hp_threshold": 1600,
+      "hp_exit_threshold": 0,
+      "transition_text": "* Queen SURGES with power! The room glows white!",
+      "attack_sequence": ["lightning_chain", "electric_grid", "acid_rain", "orb_burst"],
+      "attack_sequence_random": true,
+      "speed_multiplier": 1.4
+    },
+    {
+      "phase_id": 3,
+      "name": "Phase 3 — Giant Mech",
+      "hp_threshold": 4000,
+      "hp_exit_threshold": 0,
+      "is_mech_phase": true,
+      "transition_text": "* The Giant Mech takes the field! New mechanics!",
+      "attack_sequence": ["mech_stomp", "mech_laser", "acid_rain", "mech_missile"],
+      "attack_sequence_random": true,
+      "speed_multiplier": 1.2
+    }
+  ],
+  "bullet_patterns": [
+    {
+      "id": "lightning_bolt",
+      "name": "Lightning Bolt",
+      "description": "A fast bolt of electricity aimed at the player.",
+      "phase": [1, 2],
+      "duration_ms": 1500,
+      "warning_ms": 800,
+      "bullets": [
+        {
+          "type": "lightning",
+          "count": 3,
+          "spawn_edge": "top",
+          "speed_px_per_sec": 400,
+          "size": { "width": 8, "height": 32 },
+          "color": "#FFFF00",
+          "damage": 8,
+          "can_be_dodged": true,
+          "pattern": "aimed_vertical",
+          "aim_at_player": true,
+          "aim_jitter_px": 20,
+          "fire_delay_ms": 300
+        }
+      ]
+    },
+    {
+      "id": "electric_grid",
+      "name": "Electric Grid",
+      "description": "A grid of electric nodes fills the box — gaps to dodge through.",
+      "phase": [1, 2],
+      "duration_ms": 4000,
+      "warning_ms": 1000,
+      "bullets": [
+        {
+          "type": "electric_node",
+          "count": 12,
+          "spawn_edge": "none",
+          "speed_px_per_sec": 0,
+          "size": { "width": 16, "height": 16 },
+          "color": "#00FFFF",
+          "damage": 6,
+          "can_be_dodged": true,
+          "pattern": "grid_placement",
+          "grid_rows": 3,
+          "grid_cols": 4,
+          "gap_size_px": 20,
+          "flash_on_ms": 500,
+          "flash_off_ms": 300,
+          "phase_offset": true
+        }
+      ]
+    },
+    {
+      "id": "orb_burst",
+      "name": "Orb Burst",
+      "description": "Queen fires electric orbs in a spread pattern.",
+      "phase": [1, 2],
+      "duration_ms": 3000,
+      "warning_ms": 500,
+      "bullets": [
+        {
+          "type": "electric_orb",
+          "count": 8,
+          "spawn_edge": "top",
+          "speed_px_per_sec": 180,
+          "size": { "width": 14, "height": 14 },
+          "color": "#00FFFF",
+          "damage": 5,
+          "can_be_dodged": true,
+          "pattern": "spread_fan",
+          "fan_angle_deg": 60,
+          "aim_at_player": true
+        }
+      ]
+    },
+    {
+      "id": "lightning_chain",
+      "name": "Lightning Chain",
+      "description": "Chained lightning that jumps across the box.",
+      "phase": [2],
+      "duration_ms": 4000,
+      "warning_ms": 600,
+      "bullets": [
+        {
+          "type": "chain_lightning",
+          "count": 4,
+          "spawn_edge": "left",
+          "speed_px_per_sec": 250,
+          "size": { "width": 12, "height": 60 },
+          "color": "#FFFF88",
+          "damage": 10,
+          "can_be_dodged": true,
+          "pattern": "zigzag_horizontal",
+          "zigzag_amplitude_px": 40,
+          "fire_delay_ms": 400
+        }
+      ]
+    },
+    {
+      "id": "acid_rain",
+      "name": "Acid Rain",
+      "description": "Green acid droplets fall from above.",
+      "phase": [2, 3],
+      "duration_ms": 5000,
+      "warning_ms": 300,
+      "bullets": [
+        {
+          "type": "acid_drop",
+          "count": 20,
+          "spawn_edge": "top",
+          "speed_px_per_sec": 140,
+          "size": { "width": 8, "height": 12 },
+          "color": "#44FF44",
+          "damage": 4,
+          "can_be_dodged": true,
+          "pattern": "falling_rain",
+          "wave_count": 4,
+          "wave_delay_ms": 700,
+          "spread_distribution": "random",
+          "puddle_on_land": true,
+          "puddle_duration_ms": 1500,
+          "puddle_damage": 2
+        }
+      ]
+    },
+    {
+      "id": "mech_stomp",
+      "name": "Mech Stomp",
+      "description": "The mech stomps — shockwave erupts across the floor.",
+      "phase": [3],
+      "duration_ms": 2500,
+      "warning_ms": 1000,
+      "bullets": [
+        {
+          "type": "mech_shockwave",
+          "count": 2,
+          "spawn_edge": "bottom",
+          "speed_px_per_sec": 200,
+          "size": { "width": 12, "height": 16 },
+          "color": "#888888",
+          "damage": 12,
+          "can_be_dodged": true,
+          "pattern": "floor_shockwave",
+          "direction": "outward"
+        }
+      ]
+    },
+    {
+      "id": "mech_laser",
+      "name": "Mech Laser",
+      "description": "A sustained laser sweeps horizontally across the box.",
+      "phase": [3],
+      "duration_ms": 3000,
+      "warning_ms": 1500,
+      "bullets": [
+        {
+          "type": "laser_beam",
+          "count": 1,
+          "spawn_edge": "left",
+          "speed_px_per_sec": 60,
+          "size": { "width": 160, "height": 10 },
+          "color": "#FF4400",
+          "damage": 15,
+          "can_be_dodged": true,
+          "pattern": "vertical_sweep_sustained",
+          "sweep_start_y": 0.1,
+          "sweep_end_y": 0.9,
+          "sweep_time_ms": 2500
+        }
+      ]
+    },
+    {
+      "id": "mech_missile",
+      "name": "Mech Missile",
+      "description": "Homing missiles track the player.",
+      "phase": [3],
+      "duration_ms": 4000,
+      "warning_ms": 500,
+      "bullets": [
+        {
+          "type": "missile",
+          "count": 3,
+          "spawn_edge": "top",
+          "speed_px_per_sec": 160,
+          "size": { "width": 14, "height": 24 },
+          "color": "#FF8800",
+          "damage": 11,
+          "can_be_dodged": true,
+          "pattern": "homing",
+          "homing_turn_rate_deg_per_sec": 90,
+          "homing_duration_ms": 2500,
+          "fire_delay_ms": 600
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,482 @@
+{
+  "schema_version": "1.0.0",
+  "meta": {
+    "id": "chaos_king",
+    "name": "Chaos King",
+    "title": "THE CHAOS KING",
+    "chapter": 1,
+    "location": "Card Castle — Throne Room",
+    "difficulty": "main_boss",
+    "is_spare_able": true,
+    "spare_condition": "Lancer dijauhkan dari pertarungan dan King dibuat sadar bahwa putranya ada di sini. Setelah HP < 30%, gunakan ACT: Implore",
+    "description": "Raja Card Castle yang otoriter. Menyiksa bawahannya dan mengurung Jevil. Sesungguhnya takut kehilangan anaknya, Lancer — sesuatu yang tidak ingin ia akui.",
+    "tags": ["chapter1", "main_boss", "king", "father", "tyrant"]
+  },
+  "stats": {
+    "max_hp": 2500,
+    "current_hp": 2500,
+    "def": 3,
+    "atk": 13,
+    "gold": 200,
+    "xp": 500,
+    "check_text": "* Chaos King - ATK 13 DEF 3 - Rules through fear. Fears losing his son.",
+    "spare_threshold_hp": 750,
+    "spare_condition_extra": "Lancer harus sudah masuk ruangan (triggered oleh Ralsei)"
+  },
+  "assets": {
+    "sprite_idle": "assets/sprites/bosses/king_idle.png",
+    "sprite_hurt": "assets/sprites/bosses/king_hurt.png",
+    "sprite_enraged": "assets/sprites/bosses/king_enraged.png",
+    "sprite_lancer_appear": "assets/sprites/bosses/lancer_idol.png",
+    "music_battle": "assets/audio/music/kingboss.ogg",
+    "music_intro": null,
+    "music_phase2": "assets/audio/music/the_dark_truth.ogg",
+    "sfx_attack": "assets/audio/sfx/king_roar.ogg",
+    "sfx_enrage": "assets/audio/sfx/king_power_up.ogg"
+  },
+  "cutscene_intro": [
+    {
+      "speaker": "narrator",
+      "text": "* The great doors of the throne room swing open.",
+      "delay_ms": 0
+    },
+    {
+      "speaker": "narrator",
+      "text": "* On the throne sits a massive figure — the Chaos King.",
+      "delay_ms": 800
+    },
+    {
+      "speaker": "chaos_king",
+      "text": "* So. LIGHTNERS dare to enter my throne room.",
+      "delay_ms": 600,
+      "expression": "stern"
+    },
+    {
+      "speaker": "chaos_king",
+      "text": "* Amusing. And pathetic.",
+      "delay_ms": 500,
+      "expression": "stern"
+    },
+    {
+      "speaker": "ralsei",
+      "text": "* Your Majesty — please! We only want to seal the Dark Fountain and—",
+      "delay_ms": 400,
+      "expression": "pleading"
+    },
+    {
+      "speaker": "chaos_king",
+      "text": "* SILENCE.",
+      "delay_ms": 200,
+      "expression": "angry"
+    },
+    {
+      "speaker": "chaos_king",
+      "text": "* You would seal the fountain? Strip my people of their world?",
+      "delay_ms": 500,
+      "expression": "angry"
+    },
+    {
+      "speaker": "chaos_king",
+      "text": "* You want to destroy everything I have built.",
+      "delay_ms": 500,
+      "expression": "stern"
+    },
+    {
+      "speaker": "susie",
+      "text": "* Nobody's destroying anything! We're just—",
+      "delay_ms": 400,
+      "expression": "angry"
+    },
+    {
+      "speaker": "chaos_king",
+      "text": "* ENOUGH. I will end this myself.",
+      "delay_ms": 300,
+      "expression": "enraged"
+    },
+    {
+      "speaker": "narrator",
+      "text": "* The King rises from his throne. The room trembles.",
+      "delay_ms": 500
+    }
+  ],
+  "cutscene_lancer_arrives": [
+    {
+      "speaker": "narrator",
+      "text": "* The throne room doors burst open.",
+      "delay_ms": 0,
+      "trigger_condition": "hp_below_30pct"
+    },
+    {
+      "speaker": "lancer",
+      "text": "* DAD! STOP IT!",
+      "delay_ms": 400,
+      "expression": "panicked"
+    },
+    {
+      "speaker": "chaos_king",
+      "text": "* ...Lancer.",
+      "delay_ms": 800,
+      "expression": "stunned"
+    },
+    {
+      "speaker": "lancer",
+      "text": "* These guys are my friends! You can't hurt them!",
+      "delay_ms": 400,
+      "expression": "determined"
+    },
+    {
+      "speaker": "chaos_king",
+      "text": "* ...Friends? With LIGHTNERS?",
+      "delay_ms": 600,
+      "expression": "conflicted"
+    },
+    {
+      "speaker": "lancer",
+      "text": "* Yeah! And they're not bad! They... they even hugged me!",
+      "delay_ms": 400,
+      "expression": "earnest"
+    },
+    {
+      "speaker": "chaos_king",
+      "text": "* ......",
+      "delay_ms": 1500,
+      "expression": "stunned"
+    },
+    {
+      "speaker": "narrator",
+      "text": "* The King's fists loosen. His face, for just a moment, looks tired.",
+      "delay_ms": 800
+    }
+  ],
+  "cutscene_defeat": [
+    {
+      "speaker": "chaos_king",
+      "text": "* ...I see.",
+      "delay_ms": 0,
+      "expression": "defeated"
+    },
+    {
+      "speaker": "chaos_king",
+      "text": "* You are stronger than I anticipated, LIGHTNERS.",
+      "delay_ms": 600,
+      "expression": "resigned"
+    },
+    {
+      "speaker": "lancer",
+      "text": "* Dad... are you okay?",
+      "delay_ms": 500,
+      "expression": "worried"
+    },
+    {
+      "speaker": "chaos_king",
+      "text": "* ......Lancer. Come here.",
+      "delay_ms": 800,
+      "expression": "soft"
+    },
+    {
+      "speaker": "narrator",
+      "text": "* The King kneels down to Lancer's height.",
+      "delay_ms": 600
+    },
+    {
+      "speaker": "chaos_king",
+      "text": "* I may have... been wrong. About some things.",
+      "delay_ms": 700,
+      "expression": "soft"
+    },
+    {
+      "speaker": "lancer",
+      "text": "* ...Really?",
+      "delay_ms": 600,
+      "expression": "surprised"
+    },
+    {
+      "speaker": "chaos_king",
+      "text": "* Don't make me say it twice.",
+      "delay_ms": 500,
+      "expression": "stern"
+    },
+    {
+      "speaker": "narrator",
+      "text": "* He stands, stiffly. But he doesn't attack again.",
+      "delay_ms": 600
+    }
+  ],
+  "act_menu": [
+    {
+      "id": "check",
+      "label": "Check",
+      "description": "* Chaos King - ATK 13 DEF 3",
+      "effect": "none"
+    },
+    {
+      "id": "implore",
+      "label": "Implore",
+      "description": "Appeal to the King's love for his son.",
+      "effect": "pacify_stack",
+      "pacify_value": 1,
+      "requires_condition": "lancer_in_room",
+      "flavor_text": "* 'Lancer cares about you.' The King's jaw tightens.",
+      "flavor_text_max": "* The King's expression cracks. Just slightly."
+    },
+    {
+      "id": "kneel",
+      "label": "Kneel",
+      "description": "Show respect by kneeling before the King.",
+      "effect": "tension_down",
+      "tension_value": -15,
+      "flavor_text": "* You bow your head. The King seems... surprised.",
+      "king_response": "* ...Rise. I will not strike a kneeling opponent."
+    },
+    {
+      "id": "call_lancer",
+      "label": "Call for Lancer",
+      "description": "Shout Lancer's name during battle.",
+      "effect": "trigger_cutscene",
+      "trigger_id": "cutscene_lancer_arrives",
+      "requires_condition": "lancer_not_yet_arrived",
+      "flavor_text": "* You call out! ...Nothing happens yet.",
+      "flavor_text_success": "* Footsteps echo in the corridor."
+    },
+    {
+      "id": "pray",
+      "label": "Pray",
+      "description": "Ralsei prays for peace.",
+      "effect": "heal_party",
+      "heal_amount": 25,
+      "requires_party_member": "ralsei",
+      "flavor_text": "* Ralsei's prayer echoes in the stone hall."
+    }
+  ],
+  "battle_dialogs": {
+    "player_turn_random": [
+      "* You would challenge the CHAOS KING? Fool.",
+      "* My kingdom will not fall to children.",
+      "* Every DARKNER in this castle serves by my decree.",
+      "* You cannot comprehend the weight of a crown.",
+      "* Strike all you wish. I have stood for centuries.",
+      "* My people are not your toys, LIGHTNER.",
+      "* You come into MY castle and dare to—",
+      "* ...Enough talk. Die."
+    ],
+    "low_hp_dialogs": [
+      "* ...Impressive. But I will not yield.",
+      "* Is this... what it means to struggle?",
+      "* I have not felt pain like this in a long time.",
+      "* Don't misunderstand. This changes nothing.",
+      "* ...Lancer. Where are you, boy."
+    ],
+    "enraged_dialogs": [
+      "* You WILL bow before the Chaos King!",
+      "* ENOUGH of your mercy! Enough of your pacifism!",
+      "* I AM THE DARKNESS THAT RULES THIS WORLD!",
+      "* YOU WILL FALL!"
+    ],
+    "pacify_response": [
+      "* ...My son said that?",
+      "* Don't speak to me of family. You know nothing.",
+      "* ...Lancer spoke of... friends.",
+      "* He is my only heir. My only..."
+    ]
+  },
+  "narrative_boxes": [
+    {
+      "trigger": "battle_start",
+      "text": "* The Chaos King towers over the battlefield. The air feels heavy.",
+      "color": "yellow"
+    },
+    {
+      "trigger": "hp_below_60pct",
+      "text": "* The King is visibly frustrated. His attacks become more reckless.",
+      "color": "yellow",
+      "one_time": true
+    },
+    {
+      "trigger": "hp_below_30pct",
+      "text": "* The King is desperate. This might be the moment...",
+      "color": "yellow",
+      "one_time": true
+    },
+    {
+      "trigger": "lancer_arrives",
+      "text": "* Lancer has arrived. The King's composure is breaking.",
+      "color": "blue",
+      "one_time": true
+    },
+    {
+      "trigger": "can_spare",
+      "text": "* The King can be spared! Use ACT: Implore!",
+      "color": "blue"
+    },
+    {
+      "trigger": "phase2_start",
+      "text": "* The King absorbs a shadowy energy. His power surges!",
+      "color": "red",
+      "one_time": true
+    }
+  ],
+  "attack_phases": [
+    {
+      "phase_id": 1,
+      "name": "Phase 1 — Royal Authority",
+      "hp_threshold": 2500,
+      "hp_exit_threshold": 1200,
+      "transition_text": "* The Chaos King raises his scepter!",
+      "attack_sequence": ["crown_toss", "dark_wave", "scepter_slam"],
+      "attack_sequence_random": false,
+      "speed_multiplier": 1.0
+    },
+    {
+      "phase_id": 2,
+      "name": "Phase 2 — Chaos Unleashed",
+      "hp_threshold": 1200,
+      "hp_exit_threshold": 0,
+      "transition_text": "* The King unleashes his true power! The music shifts!",
+      "attack_sequence": ["crown_barrage", "dark_pillar", "chaos_explosion", "dark_wave"],
+      "attack_sequence_random": true,
+      "speed_multiplier": 1.5,
+      "music_change": "the_dark_truth.ogg"
+    }
+  ],
+  "bullet_patterns": [
+    {
+      "id": "crown_toss",
+      "name": "Crown Toss",
+      "description": "The King flings his crown like a boomerang — it returns.",
+      "phase": [1],
+      "duration_ms": 3500,
+      "warning_ms": 700,
+      "bullets": [
+        {
+          "type": "crown",
+          "count": 1,
+          "spawn_edge": "left",
+          "speed_px_per_sec": 200,
+          "size": { "width": 32, "height": 20 },
+          "color": "#FFD700",
+          "damage": 8,
+          "can_be_dodged": true,
+          "pattern": "boomerang",
+          "boomerang_turnaround_ms": 1500,
+          "aim_at_player": true
+        }
+      ]
+    },
+    {
+      "id": "dark_wave",
+      "name": "Dark Wave",
+      "description": "A wave of dark energy sweeps from one side.",
+      "phase": [1, 2],
+      "duration_ms": 2500,
+      "warning_ms": 500,
+      "bullets": [
+        {
+          "type": "dark_wave",
+          "count": 2,
+          "spawn_edge": "left",
+          "speed_px_per_sec": 160,
+          "size": { "width": 16, "height": 48 },
+          "color": "#330066",
+          "damage": 7,
+          "can_be_dodged": true,
+          "pattern": "straight_horizontal",
+          "gap_between_waves_px": 60
+        }
+      ]
+    },
+    {
+      "id": "scepter_slam",
+      "name": "Scepter Slam",
+      "description": "The King slams his scepter — shockwaves radiate outward.",
+      "phase": [1],
+      "duration_ms": 3000,
+      "warning_ms": 800,
+      "bullets": [
+        {
+          "type": "shockwave_ring",
+          "count": 3,
+          "spawn_edge": "center",
+          "speed_px_per_sec": 180,
+          "size": { "width": 8, "height": 8 },
+          "color": "#660099",
+          "damage": 9,
+          "can_be_dodged": true,
+          "pattern": "radial_burst",
+          "burst_count": 8,
+          "fire_delay_ms": 400
+        }
+      ]
+    },
+    {
+      "id": "crown_barrage",
+      "name": "Crown Barrage",
+      "description": "Multiple crowns fly in rapid succession.",
+      "phase": [2],
+      "duration_ms": 4000,
+      "warning_ms": 500,
+      "bullets": [
+        {
+          "type": "crown",
+          "count": 4,
+          "spawn_edge": "left",
+          "speed_px_per_sec": 250,
+          "size": { "width": 28, "height": 18 },
+          "color": "#FFD700",
+          "damage": 7,
+          "can_be_dodged": true,
+          "pattern": "straight_horizontal",
+          "aim_at_player": true,
+          "fire_delay_ms": 400,
+          "y_variation_range": 40
+        }
+      ]
+    },
+    {
+      "id": "dark_pillar",
+      "name": "Dark Pillar",
+      "description": "Pillars of darkness erupt from the floor at player position.",
+      "phase": [2],
+      "duration_ms": 3500,
+      "warning_ms": 1000,
+      "bullets": [
+        {
+          "type": "pillar",
+          "count": 3,
+          "spawn_edge": "bottom",
+          "speed_px_per_sec": 0,
+          "size": { "width": 20, "height": 80 },
+          "color": "#220044",
+          "damage": 11,
+          "can_be_dodged": true,
+          "pattern": "vertical_erupt",
+          "aim_at_player": true,
+          "aim_jitter_px": 15,
+          "fire_delay_ms": 600
+        }
+      ]
+    },
+    {
+      "id": "chaos_explosion",
+      "name": "Chaos Explosion",
+      "description": "The King charges energy and releases it in all directions.",
+      "phase": [2],
+      "duration_ms": 5000,
+      "warning_ms": 1500,
+      "bullets": [
+        {
+          "type": "chaos_orb",
+          "count": 24,
+          "spawn_edge": "center",
+          "speed_px_per_sec": 200,
+          "size": { "width": 14, "height": 14 },
+          "color": "#6600FF",
+          "damage": 8,
+          "can_be_dodged": true,
+          "pattern": "radial_burst",
+          "burst_count": 24,
+          "charge_time_ms": 2000
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,442 @@
+{
+  "schema_version": "1.0.0",
+  "meta": {
+    "id": "berdly",
+    "name": "Berdly",
+    "title": "THE SMARTEST BIRD IN CLASS",
+    "chapter": 2,
+    "location": "Quiz Machine Coaster Area / Frozen Forest",
+    "difficulty": "story",
+    "is_spare_able": true,
+    "spare_condition": "Variant quiz_coaster: jawab quiz dengan salah (biarkan Berdly menang) untuk mencegah fight. Variant berdly_alone_ice: Noelle membekukan Berdly dengan IceShock — battle berakhir auto.",
+    "variants": [
+      {
+        "id": "quiz_coaster",
+        "name": "Berdly — Quiz Coaster",
+        "description": "Berdly menantang di roller coaster quiz. Jawab pertanyaan, hindari obstacle.",
+        "hp_override": 1200
+      },
+      {
+        "id": "berdly_alone_ice",
+        "name": "Berdly — Frozen Path",
+        "description": "Berdly melindungi jalan dari Noelle. Noelle bisa freeze dia dengan IceShock.",
+        "hp_override": 1500,
+        "special_mechanic": "noelle_iceshock_instant_win"
+      }
+    ],
+    "description": "Berdly — mahasiswa terbaik di kelas, angkuh tapi sesungguhnya kesepian. Sangat suka dianggap pintar. Bisa menjadi ally jika diperlakukan dengan benar.",
+    "tags": ["chapter2", "story", "berdly", "bird", "scholar", "quiz"]
+  },
+  "stats": {
+    "max_hp": 1200,
+    "current_hp": 1200,
+    "def": 1,
+    "atk": 11,
+    "gold": 80,
+    "xp": 60,
+    "check_text": "* Berdly - ATK 11 DEF 1 - Top student. Surprisingly fragile ego.",
+    "spare_threshold_hp": 400
+  },
+  "assets": {
+    "sprite_idle": "assets/sprites/bosses/berdly_idle.png",
+    "sprite_hurt": "assets/sprites/bosses/berdly_hurt.png",
+    "sprite_frozen": "assets/sprites/bosses/berdly_frozen.png",
+    "sprite_coaster": "assets/sprites/bosses/berdly_coaster.png",
+    "music_battle": "assets/audio/music/berdly_battle_heartbeat_true.ogg",
+    "music_coaster": "assets/audio/music/cyber_battle.ogg",
+    "sfx_attack": "assets/audio/sfx/berdly_flap.ogg",
+    "sfx_freeze": "assets/audio/sfx/ice_shatter.ogg"
+  },
+  "cutscene_intro": {
+    "quiz_coaster": [
+      {
+        "speaker": "narrator",
+        "text": "* A roller coaster pulls up. Berdly is seated at the front.",
+        "delay_ms": 0
+      },
+      {
+        "speaker": "berdly",
+        "text": "* Kris! And... is that Noelle? Here?",
+        "delay_ms": 500,
+        "expression": "surprised"
+      },
+      {
+        "speaker": "berdly",
+        "text": "* Hmph. Well! You've chosen a poor time to challenge ME.",
+        "delay_ms": 400,
+        "expression": "smug"
+      },
+      {
+        "speaker": "berdly",
+        "text": "* I am the top student at school. I know EVERYTHING.",
+        "delay_ms": 400,
+        "expression": "smug"
+      },
+      {
+        "speaker": "berdly",
+        "text": "* Beat me in this quiz coaster and I'll let you past.",
+        "delay_ms": 400,
+        "expression": "stern"
+      },
+      {
+        "speaker": "susie",
+        "text": "* A quiz on a roller coaster. Sure. Why not.",
+        "delay_ms": 400,
+        "expression": "resigned"
+      }
+    ],
+    "berdly_alone_ice": [
+      {
+        "speaker": "narrator",
+        "text": "* The path ahead is blocked by a familiar figure.",
+        "delay_ms": 0
+      },
+      {
+        "speaker": "berdly",
+        "text": "* Stop RIGHT there!",
+        "delay_ms": 400,
+        "expression": "determined"
+      },
+      {
+        "speaker": "noelle",
+        "text": "* Berdly! What are you doing out here?",
+        "delay_ms": 400,
+        "expression": "surprised"
+      },
+      {
+        "speaker": "berdly",
+        "text": "* I'm protecting you, obviously! Queen told me—",
+        "delay_ms": 400,
+        "expression": "earnest"
+      },
+      {
+        "speaker": "berdly",
+        "text": "* Well, it doesn't matter what she told me. I'm not letting you go further!",
+        "delay_ms": 500,
+        "expression": "determined"
+      },
+      {
+        "speaker": "noelle",
+        "text": "* Berdly... I have to go. Please move.",
+        "delay_ms": 400,
+        "expression": "sad"
+      },
+      {
+        "speaker": "berdly",
+        "text": "* N-Noelle... no! This is for your own good!",
+        "delay_ms": 400,
+        "expression": "conflicted"
+      },
+      {
+        "speaker": "narrator",
+        "text": "* Berdly takes a battle stance. He means it.",
+        "delay_ms": 500
+      }
+    ]
+  },
+  "cutscene_defeat": [
+    {
+      "speaker": "berdly",
+      "text": "* I... lose?",
+      "delay_ms": 0,
+      "expression": "disbelief"
+    },
+    {
+      "speaker": "berdly",
+      "text": "* That's... that's not possible. I'm the SMARTEST—",
+      "delay_ms": 500,
+      "expression": "disbelief"
+    },
+    {
+      "speaker": "noelle",
+      "text": "* Berdly. It's okay.",
+      "delay_ms": 400,
+      "expression": "gentle"
+    },
+    {
+      "speaker": "berdly",
+      "text": "* ...Noelle. I was just... I wanted to—",
+      "delay_ms": 500,
+      "expression": "sad"
+    },
+    {
+      "speaker": "berdly",
+      "text": "* I'm sorry. I think I made a mistake.",
+      "delay_ms": 500,
+      "expression": "ashamed"
+    },
+    {
+      "speaker": "noelle",
+      "text": "* Yeah. You did. But thank you for caring.",
+      "delay_ms": 500,
+      "expression": "soft"
+    }
+  ],
+  "cutscene_frozen": [
+    {
+      "speaker": "narrator",
+      "text": "* IceShock hits Berdly square in the chest.",
+      "delay_ms": 0,
+      "trigger_condition": "noelle_iceshock_used"
+    },
+    {
+      "speaker": "narrator",
+      "text": "* He freezes solid — completely encased in ice.",
+      "delay_ms": 500
+    },
+    {
+      "speaker": "noelle",
+      "text": "* ...Berdly.",
+      "delay_ms": 800,
+      "expression": "horrified"
+    },
+    {
+      "speaker": "narrator",
+      "text": "* You can still see his expression through the ice.",
+      "delay_ms": 600
+    },
+    {
+      "speaker": "narrator",
+      "text": "* He looks... surprised. Like he trusted her.",
+      "delay_ms": 800
+    }
+  ],
+  "act_menu": [
+    {
+      "id": "check",
+      "label": "Check",
+      "description": "* Berdly - ATK 11 DEF 1",
+      "effect": "none"
+    },
+    {
+      "id": "compliment",
+      "label": "Compliment",
+      "description": "Tell Berdly he's smart.",
+      "effect": "pacify_stack",
+      "pacify_value": 1,
+      "flavor_text": "* 'You're really smart, Berdly.' He puffs up.",
+      "berdly_response": "* W-well, obviously! But... thank you. That's the first time anyone's—I mean, of course."
+    },
+    {
+      "id": "wrong_answer",
+      "label": "Wrong Answer",
+      "description": "Answer the quiz question incorrectly on purpose.",
+      "effect": "spare_trigger",
+      "requires_variant": "quiz_coaster",
+      "flavor_text": "* You answer wrong. Berdly wins the round.",
+      "flavor_text_spare": "* '...I win? I... actually win?' Berdly seems more confused than happy."
+    },
+    {
+      "id": "iceshock",
+      "label": "IceShock",
+      "description": "Noelle uses IceShock on Berdly.",
+      "effect": "instant_win_dark",
+      "requires_party_member": "noelle",
+      "requires_variant": "berdly_alone_ice",
+      "dark_route_flag": true,
+      "flavor_text": "* Noelle hesitates... then casts.",
+      "consequence": "Berdly is permanently frozen. Dark route flag set."
+    },
+    {
+      "id": "pray",
+      "label": "Pray",
+      "description": "Ralsei prays.",
+      "effect": "heal_party",
+      "heal_amount": 20,
+      "requires_party_member": "ralsei",
+      "flavor_text": "* Ralsei's prayer hums. Berdly looks briefly moved, then embarrassed."
+    }
+  ],
+  "battle_dialogs": {
+    "player_turn_random": [
+      "* BERDLY: Do you even KNOW what you're doing?! Because I doubt it!",
+      "* BERDLY: I've studied every attack pattern in this world's battle system!",
+      "* BERDLY: Statistically, you should not be winning right now!",
+      "* BERDLY: This is merely a temporary setback for BERDLY!",
+      "* BERDLY: Aha! I predicted you'd do that! ...Wait, no I didn't.",
+      "* BERDLY: Stop looking at me like that, Noelle!",
+      "* BERDLY: I'm FINE. I'm totally FINE. This is FINE.",
+      "* BERDLY: I read twelve books on combat strategy! TWELVE!",
+      "* BERDLY: Okay. I may have underestimated you. SLIGHTLY.",
+      "* BERDLY: ...Noelle. I really am sorry. After this."
+    ],
+    "low_hp_dialogs": [
+      "* BERDLY: H-how... I'm the smartest...",
+      "* BERDLY: Okay. Okay. I may need to reconsider my life choices.",
+      "* BERDLY: Noelle... am I doing the right thing?",
+      "* BERDLY: ...I just... I didn't want you to get hurt.",
+      "* BERDLY: Please don't use IceShock."
+    ],
+    "pacify_response": [
+      "* BERDLY: ...I-I knew that already. Obviously.",
+      "* BERDLY: Stop being nice to me! It's disorienting!",
+      "* BERDLY: ...No one at school ever says that.",
+      "* BERDLY: ...Hm. Maybe we don't have to fight."
+    ]
+  },
+  "narrative_boxes": [
+    {
+      "trigger": "battle_start",
+      "text": "* Berdly enters the arena with the confidence of someone who's never lost.",
+      "color": "yellow"
+    },
+    {
+      "trigger": "hp_below_50pct",
+      "text": "* Berdly is rattled. His attacks are less coordinated.",
+      "color": "yellow",
+      "one_time": true
+    },
+    {
+      "trigger": "can_spare",
+      "text": "* Berdly can be spared. He might even be grateful.",
+      "color": "blue"
+    },
+    {
+      "trigger": "iceshock_available",
+      "text": "* Noelle could use IceShock. But is that the right call?",
+      "color": "red"
+    }
+  ],
+  "attack_phases": [
+    {
+      "phase_id": 1,
+      "name": "Phase 1 — Study Session",
+      "hp_threshold": 1200,
+      "hp_exit_threshold": 600,
+      "transition_text": "* Berdly fires a calculated volley of quills!",
+      "attack_sequence": ["quill_volley", "wing_gust", "book_throw"],
+      "attack_sequence_random": false,
+      "speed_multiplier": 1.0
+    },
+    {
+      "phase_id": 2,
+      "name": "Phase 2 — All-Out Exam",
+      "hp_threshold": 600,
+      "hp_exit_threshold": 0,
+      "transition_text": "* Berdly is desperate! He pulls out all his moves!",
+      "attack_sequence": ["quill_barrage", "wing_gust", "dive_bomb", "book_throw"],
+      "attack_sequence_random": true,
+      "speed_multiplier": 1.35
+    }
+  ],
+  "bullet_patterns": [
+    {
+      "id": "quill_volley",
+      "name": "Quill Volley",
+      "description": "Berdly fires sharp quills in a spread.",
+      "phase": [1],
+      "duration_ms": 2500,
+      "warning_ms": 400,
+      "bullets": [
+        {
+          "type": "quill",
+          "count": 5,
+          "spawn_edge": "top",
+          "speed_px_per_sec": 200,
+          "size": { "width": 6, "height": 16 },
+          "color": "#4444AA",
+          "damage": 5,
+          "can_be_dodged": true,
+          "pattern": "spread_fan",
+          "fan_angle_deg": 40,
+          "aim_at_player": true
+        }
+      ]
+    },
+    {
+      "id": "quill_barrage",
+      "name": "Quill Barrage",
+      "description": "Dense rapid-fire quills from multiple angles.",
+      "phase": [2],
+      "duration_ms": 4000,
+      "warning_ms": 300,
+      "bullets": [
+        {
+          "type": "quill",
+          "count": 16,
+          "spawn_edge": "top",
+          "speed_px_per_sec": 240,
+          "size": { "width": 5, "height": 14 },
+          "color": "#6666CC",
+          "damage": 5,
+          "can_be_dodged": true,
+          "pattern": "spread_fan",
+          "fan_angle_deg": 70,
+          "aim_at_player": true,
+          "fire_delay_ms": 150
+        }
+      ]
+    },
+    {
+      "id": "wing_gust",
+      "name": "Wing Gust",
+      "description": "A powerful wind blast pushes the soul sideways.",
+      "phase": [1, 2],
+      "duration_ms": 2000,
+      "warning_ms": 600,
+      "bullets": [
+        {
+          "type": "wind_gust",
+          "count": 1,
+          "spawn_edge": "top",
+          "speed_px_per_sec": 0,
+          "size": { "width": 160, "height": 20 },
+          "color": "#AAAAFF",
+          "damage": 3,
+          "can_be_dodged": false,
+          "pattern": "pushback_horizontal",
+          "push_direction": "random",
+          "push_force_px": 30,
+          "effect": "soul_displacement"
+        }
+      ]
+    },
+    {
+      "id": "book_throw",
+      "name": "Book Throw",
+      "description": "Berdly throws textbooks that ricochet inside the box.",
+      "phase": [1, 2],
+      "duration_ms": 3500,
+      "warning_ms": 500,
+      "bullets": [
+        {
+          "type": "book",
+          "count": 2,
+          "spawn_edge": "left",
+          "speed_px_per_sec": 170,
+          "size": { "width": 22, "height": 16 },
+          "color": "#883300",
+          "damage": 7,
+          "can_be_dodged": true,
+          "pattern": "bouncing",
+          "bounce_count": 4,
+          "bounce_walls": ["top", "bottom", "right"],
+          "fire_delay_ms": 600
+        }
+      ]
+    },
+    {
+      "id": "dive_bomb",
+      "name": "Dive Bomb",
+      "description": "Berdly dives straight at the player's position.",
+      "phase": [2],
+      "duration_ms": 2000,
+      "warning_ms": 800,
+      "bullets": [
+        {
+          "type": "berdly_body",
+          "count": 1,
+          "spawn_edge": "top",
+          "speed_px_per_sec": 350,
+          "size": { "width": 28, "height": 36 },
+          "color": "#4444AA",
+          "damage": 12,
+          "can_be_dodged": true,
+          "pattern": "aimed_vertical",
+          "aim_at_player": true,
+          "aim_jitter_px": 0
+        }
+      ]
+    }
+  ]
+}
