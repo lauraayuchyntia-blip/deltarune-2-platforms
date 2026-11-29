@@ -7,7 +7,7 @@
 
 import { AssetLoader } from './AssetLoader.js';
 
-const CFG = window.DELTARUNE_CONFIG;
+const CFG = () => window.DELTARUNE_CONFIG ?? {};
 
 // ── SHA-256 (pure JS, no SubtleCrypto dependency fallback) ────────────────────
 async function sha256hex(buffer) {
@@ -21,7 +21,7 @@ async function sha256hex(buffer) {
 }
 
 // ── Fetch with timeout ────────────────────────────────────────────────────────
-async function fetchWithTimeout(url, ms = CFG.FETCH_TIMEOUT) {
+async function fetchWithTimeout(url, ms = CFG().FETCH_TIMEOUT ?? 8000) {
   const ctrl = new AbortController();
   const id = setTimeout(() => ctrl.abort(), ms);
   try {
@@ -77,8 +77,9 @@ function showApkPrompt(versionInfo) {
 
 // ── Main updater flow ─────────────────────────────────────────────────────────
 export class Updater {
-  constructor() {
-    this.loader = new AssetLoader();
+  constructor(existingLoader) {
+    // Accept an existing AssetLoader instance, or create one
+    this.loader = existingLoader ?? new AssetLoader();
     this.versionInfo = null;
     this.manifest = null;
   }
@@ -93,7 +94,7 @@ export class Updater {
     // ── 2. Try fetching version.json ─────────────────────────────────────────
     let online = true;
     try {
-      const vr = await fetchWithTimeout(CFG.VERSION_URL);
+      const vr = await fetchWithTimeout(CFG().VERSION_URL);
       if (!vr.ok) throw new Error(`HTTP ${vr.status}`);
       this.versionInfo = await vr.json();
     } catch (e) {
@@ -115,7 +116,7 @@ export class Updater {
     // ── 4. Try fetching manifest.json ─────────────────────────────────────────
     if (online) {
       try {
-        const mr = await fetchWithTimeout(CFG.MANIFEST_URL);
+        const mr = await fetchWithTimeout(CFG().MANIFEST_URL);
         if (!mr.ok) throw new Error(`HTTP ${mr.status}`);
         this.manifest = await mr.json();
       } catch (e) {
@@ -167,7 +168,7 @@ export class Updater {
     let downloadedBytes = 0;
 
     for (const entry of pending) {
-      const url = CFG.ASSETS_BASE_URL + entry.path;
+      const url = (CFG().ASSETS_BASE_URL ?? '') + entry.path;
       setSubtitle(`Downloading: ${entry.path}`);
 
       try {

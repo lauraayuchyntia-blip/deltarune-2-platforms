@@ -4,7 +4,8 @@
  * Provides get/store/delete for binary blobs and JSON.
  */
 
-const CFG = window.DELTARUNE_CONFIG;
+// Lazy getter so config.js is definitely loaded first
+const CFG = () => window.DELTARUNE_CONFIG ?? {};
 
 export class AssetLoader {
   constructor() {
@@ -14,12 +15,13 @@ export class AssetLoader {
   // ── Open / init IDB ─────────────────────────────────────────────────────────
   init() {
     return new Promise((resolve, reject) => {
-      const req = indexedDB.open(CFG.IDB_NAME, CFG.IDB_VERSION);
+      const req = indexedDB.open(CFG().IDB_NAME ?? 'deltarune_assets', CFG().IDB_VERSION ?? 1);
 
       req.onupgradeneeded = (e) => {
         const db = e.target.result;
-        if (!db.objectStoreNames.contains(CFG.IDB_STORE)) {
-          db.createObjectStore(CFG.IDB_STORE, { keyPath: 'path' });
+        const store = CFG().IDB_STORE ?? 'files';
+        if (!db.objectStoreNames.contains(store)) {
+          db.createObjectStore(store, { keyPath: 'path' });
         }
         // Metadata store
         if (!db.objectStoreNames.contains('meta')) {
@@ -35,8 +37,9 @@ export class AssetLoader {
   // ── Store raw binary + metadata ─────────────────────────────────────────────
   storeAsset(path, arrayBuffer, meta) {
     return new Promise((resolve, reject) => {
-      const tx = this.db.transaction([CFG.IDB_STORE, 'meta'], 'readwrite');
-      tx.objectStore(CFG.IDB_STORE).put({ path, data: arrayBuffer });
+      const store = CFG().IDB_STORE ?? 'files';
+      const tx = this.db.transaction([store, 'meta'], 'readwrite');
+      tx.objectStore(store).put({ path, data: arrayBuffer });
       tx.objectStore('meta').put({ path, ...meta });
       tx.oncomplete = () => resolve();
       tx.onerror    = (e) => reject(e.target.error);
@@ -46,8 +49,9 @@ export class AssetLoader {
   // ── Get raw ArrayBuffer ─────────────────────────────────────────────────────
   getAsset(path) {
     return new Promise((resolve, reject) => {
-      const tx  = this.db.transaction([CFG.IDB_STORE], 'readonly');
-      const req = tx.objectStore(CFG.IDB_STORE).get(path);
+      const store = CFG().IDB_STORE ?? 'files';
+      const tx  = this.db.transaction([store], 'readonly');
+      const req = tx.objectStore(store).get(path);
       req.onsuccess = (e) => resolve(e.target.result ? e.target.result.data : null);
       req.onerror   = (e) => reject(e.target.error);
     });

@@ -139,8 +139,11 @@ export class BattleScene {
     // Active party member HP tracker (index 0 = Kris)
     this._targetIdx = 0;
 
-    // Start BGM
-    if (boss.bgm) audio.playBgm(boss.bgm, boss.bgmLoop ?? 0);
+    // Start BGM — path relative to deployed root
+    if (boss.bgm) {
+      const bgmPath = boss.bgm.startsWith('assets/') ? boss.bgm : `assets/audio/music/${boss.bgm}`;
+      audio.playBgm(bgmPath, boss.bgmLoop ?? 0);
+    }
 
     setTimeout(() => this._startMenu(), this.introTimer * 1000);
   }
@@ -315,7 +318,7 @@ export class BattleScene {
     switch (cmd) {
       case 'FIGHT':
         this._startFightTiming();
-        this.audio.playSfx('snd_select').catch?.(() => this.audio.bip(660, 0.05));
+        this.audio.playSfx('assets/audio/sfx/snd_select.ogg').catch?.(() => this.audio.bip(660, 0.05));
         break;
       case 'ACT':
         this._startActMenu();
@@ -432,7 +435,7 @@ export class BattleScene {
     this.resultTimer = 0;
     this.bullets = [];
     this.audio.stopBgm();
-    this.audio.playSfx('snd_won').catch?.(() => this.audio.bip(880, 0.3));
+    this.audio.playSfx('assets/audio/sfx/snd_won.ogg').catch?.(() => this.audio.bip(880, 0.3));
     const xpGain = this.boss.xp ?? 50;
     const goldGain = this.boss.gold ?? 20;
     this._showDialog(
