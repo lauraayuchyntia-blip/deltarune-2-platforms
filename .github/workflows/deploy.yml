@@ -103,18 +103,40 @@ jobs:
         with:
           ref: main  # pastikan pakai versi terbaru setelah job 1 commit
 
-      - name: Install Android NDK r25c
+      - name: Setup Android SDK + NDK
         run: |
+          # ── Install Android SDK command-line tools ──────────────────────────
+          CMDLINE_URL="https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip"
+          mkdir -p "$HOME/android-sdk/cmdline-tools"
+          curl -fL "$CMDLINE_URL" -o cmdline-tools.zip
+          unzip -q cmdline-tools.zip -d "$HOME/android-sdk/cmdline-tools"
+          mv "$HOME/android-sdk/cmdline-tools/cmdline-tools" "$HOME/android-sdk/cmdline-tools/latest" 2>/dev/null || true
+          rm cmdline-tools.zip
+
+          export ANDROID_HOME="$HOME/android-sdk"
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
+
+          # Accept licenses silently
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+
+          # Install platform + build-tools (platform 33 = Android 13)
+          sdkmanager "platforms;android-33" "build-tools;33.0.2" "platform-tools"
+
+          echo "ANDROID_HOME=$ANDROID_HOME"       >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$ANDROID_HOME"   >> "$GITHUB_ENV"
+          echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+          echo "$ANDROID_HOME/platform-tools"          >> "$GITHUB_PATH"
+          echo "[INFO] Android SDK ready: $ANDROID_HOME"
+
+          # ── Install NDK r25c ──────────────────────────────────────────────
           NDK_VERSION="r25c"
           NDK_ZIP="android-ndk-${NDK_VERSION}-linux.zip"
-          NDK_URL="https://dl.google.com/android/repository/${NDK_ZIP}"
-          echo "[INFO] Download NDK $NDK_VERSION..."
-          curl -fL "$NDK_URL" -o "$NDK_ZIP"
+          curl -fL "https://dl.google.com/android/repository/${NDK_ZIP}" -o "$NDK_ZIP"
           unzip -q "$NDK_ZIP" -d "$HOME"
           rm "$NDK_ZIP"
           NDK_HOME="$HOME/android-ndk-${NDK_VERSION}"
-          echo "ANDROID_NDK_HOME=$NDK_HOME" >> "$GITHUB_ENV"
-          echo "ANDROID_NDK_ROOT=$NDK_HOME" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_HOME=$NDK_HOME"  >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_ROOT=$NDK_HOME"  >> "$GITHUB_ENV"
           echo "$NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin" >> "$GITHUB_PATH"
           echo "[INFO] NDK installed: $NDK_HOME"
 
@@ -294,17 +316,32 @@ jobs:
       - name: Siapkan folder deploy
         run: |
           mkdir -p _site
-          # Salin client-web sebagai root
-          cp -r client-web/public/* _site/ 2>/dev/null || true
-          cp -r client-web/src     _site/
-          cp    client-web/index.html _site/ 2>/dev/null || true
-          # Sertakan assets/manifest.json + version.json agar bisa diakses via Pages
-          mkdir -p _site/assets
+
+          # ── Salin semua file client-web ke root _site ──
+          cp client-web/index.html _site/
+          cp client-web/style.css  _site/
+          cp client-web/config.js  _site/
+          cp -r client-web/src     _site/src
+
+          # ── Assets: manifest, version, audio ──
+          mkdir -p _site/assets/audio/music _site/assets/audio/sfx
           cp assets/manifest.json _site/assets/manifest.json 2>/dev/null || true
           cp assets/version.json  _site/assets/version.json  2>/dev/null || true
+          # Copy semua audio (music + sfx)
+          if [ -d assets/audio/music ]; then
+            cp assets/audio/music/*.ogg _site/assets/audio/music/ 2>/dev/null || true
+            echo "[INFO] Music: $(ls _site/assets/audio/music/ | wc -l) files"
+          fi
+          if [ -d assets/audio/sfx ]; then
+            cp assets/audio/sfx/*.ogg _site/assets/audio/sfx/ 2>/dev/null || true
+            echo "[INFO] SFX: $(ls _site/assets/audio/sfx/ | wc -l) files"
+          fi
+
           # Debug
           echo "[INFO] Isi _site/:"
-          ls -la _site/
+          find _site -maxdepth 2 | head -40
+          echo "[INFO] Total size:"
+          du -sh _site/
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
