@@ -1,0 +1,43 @@
+name: Build APK
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract project ZIP
+        run: |
+          if [ -f "lantern-launcher.zip" ]; then
+            unzip -o lantern-launcher.zip -d extracted_project
+          fi
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: Build debug APK
+        run: |
+          if [ -d "extracted_project/lantern-launcher" ]; then
+            cd extracted_project/lantern-launcher
+          elif [ -d "extracted_project" ]; then
+            cd extracted_project
+          fi
+          gradle assembleDebug --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lantern-launcher-debug
+          path: "**/app/build/outputs/apk/debug/*.apk"
+          
