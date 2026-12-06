@@ -16,10 +16,24 @@ jobs:
             unzip -o lantern-launcher.zip -d extracted_project
           fi
 
+      # Runner open source (AGPL-3.0) yang dikompilasi ke dalam aplikasi. Versi dikunci ke satu commit
+      # supaya kode JNI (src/android/main.c) selalu cocok dengan ButterscotchNative.kt.
+      - name: Ambil Butterscotch
+        uses: actions/checkout@v4
+        with:
+          repository: ButterscotchRunner/Butterscotch
+          ref: 6d72972be623e13c7871e233d508cdccec260eff
+          path: third_party/butterscotch
+          submodules: recursive
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "17"
+
+      - uses: android-actions/setup-android@v3
+      - name: Pasang NDK dan CMake
+        run: sdkmanager "ndk;26.1.10909125" "cmake;3.22.1"
 
       - uses: gradle/actions/setup-gradle@v4
         with:
@@ -38,3 +52,4 @@ jobs:
         with:
           name: lantern-launcher-debug
           path: "**/app/build/outputs/apk/debug/*.apk"
+          
